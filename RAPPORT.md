@@ -62,7 +62,7 @@ Bekeken als sceptische ondernemer en als recruiter die een implementatieconsulta
 Alle keuzes staan met reden in `BESLISSINGEN.md`. Deze vragen om jouw oordeel:
 
 1. **De bedrijfsnaam Zuiderkroon** (beslissing 1). Zoek even op of die naam ergens bestaat. Zo ja, vervang hem in `pipeline/config.py`, `index.html` en de twee `.js`-bestanden in `data/`.
-2. **Het uitklapblok met AI-antwoorden** (beslissing 22). Het laat het verschil tussen regels en AI zien, maar een kijker kan onthouden dat "de AI" het deed terwijl de live-modus niet is getest. Houden of weghalen is aan jou; weghalen is één regel in `index.html`.
+2. **Het uitklapblok met AI-antwoorden** (beslissing 22). **Besloten op 17 november 2026: het blok blijft.** Het laat het verschil tussen regels en AI zien. Let er in een demo op dat een kijker niet onthoudt dat "de AI" het deed: het voorbeeld is vooraf gemaakt en de live-modus is niet getest.
 3. **De lage score op de controleset tonen** (beslissing 23). Ik vind dat het je sterker maakt, omdat je laat zien dat je meet. Het is jouw portfolio.
 4. **De controleset is door mij geschreven** (beslissing 23). Schrijf zelf tien berichten zoals jij ze uit de praktijk kent; dat is een zuiverdere toets.
 5. **De aannames voor tijdwinst**: 4, 1 en 1,5 minuut (beslissing 8). Kies getallen waar je achter staat.
@@ -74,7 +74,7 @@ Alle keuzes staan met reden in `BESLISSINGEN.md`. Deze vragen om jouw oordeel:
 
 ## Jouw drie volgende stappen
 
-1. **Loop de demo zelf door.** Dubbelklik op `index.html`, volg `docs/DEMOSCRIPT.md` met een stopwatch en lees `docs/UITLEG.md`. Beslis daarna over de punten hierboven, vooral 1, 2 en 3.
+1. **Loop de demo zelf door.** Dubbelklik op `index.html`, volg `docs/DEMOSCRIPT.md` met een stopwatch en lees `docs/UITLEG.md`. Beslis daarna over de punten hierboven, vooral 1 en 3.
 2. **Probeer de live-modus één keer, met alleen de verzonnen berichten.** Zet een API-sleutel in `ANTHROPIC_API_KEY`, draai `py -m pipeline --live` en kijk op het tabblad "Over deze demo" hoe de demoset dan scoort. Pas daarna kun je eerlijk zeggen dat de AI-stand werkt. Maak eerst een kopie van `data/resultaten.js`, of zet de oude terug met `git checkout data/resultaten.js`.
 3. **Maak de opname en vul het pilotvoorstel in.** Neem de schermopname van 2 minuten op, schrijf tien eigen controleberichten, en vul `docs/PILOTVOORSTEL.md` in voor een eerste ondernemer.
 
