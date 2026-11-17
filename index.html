@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klantcontact-assistent · demo</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7; --surface: #ffffff; --surface-2: #f8f9fb;
+  --ink: #15202b; --ink-2: #51606f; --ink-3: #7a8794; --line: #dde2e8;
+  --brand: #0e5a63; --brand-dark: #0a444b; --brand-soft: #e3f1f2;
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --neutral: #c5ccd4;
+  --hoog-bg: #fde7e7; --hoog-ink: #a31515; --normaal-bg: #fff2d1; --normaal-ink: #7a5200;
+  --laag-bg: #e4f3e8; --laag-ink: #1c6b36;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 14px; line-height: 1.45; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+
+/* Bovenbalk */
+.top { display: flex; align-items: center; gap: 20px; padding: 0 20px; height: 58px; background: var(--brand); color: #fff; flex: none; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 34px; height: 34px; border-radius: 8px; background: #fff; color: var(--brand); font-weight: 700; display: grid; place-items: center; letter-spacing: .5px; }
+.brand h1 { font-size: 16px; font-weight: 600; }
+.brand p { font-size: 12px; opacity: .85; }
+.tabs { display: flex; gap: 4px; margin-left: 12px; }
+.tab { background: transparent; border: 0; color: #fff; opacity: .8; padding: 8px 14px; border-radius: 6px; font-weight: 600; }
+.tab:hover { opacity: 1; background: rgba(255,255,255,.1); }
+.tab.actief { opacity: 1; background: rgba(255,255,255,.18); }
+.tab .teller { background: #fff; color: var(--brand); border-radius: 10px; padding: 0 7px; font-size: 12px; margin-left: 6px; }
+.demo-label { margin-left: auto; text-align: right; }
+.demo-label strong { display: inline-block; background: #ffd166; color: #3d2c00; padding: 4px 10px; border-radius: 4px; font-size: 12.5px; font-weight: 700; }
+.demo-label span { display: block; font-size: 11px; opacity: .85; margin-top: 2px; }
+
+main { flex: 1; min-height: 0; }
+.view { display: none; height: 100%; }
+.view.actief { display: block; }
+
+/* Inbox */
+#view-inbox.actief { display: grid; grid-template-columns: 350px 1fr; }
+.lijstkolom { border-right: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-height: 0; }
+.filters { padding: 10px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.filters input, .filters select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.filterrij { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 6px; }
+.filterrij select { font-size: 12.5px; padding: 6px 4px; }
+.lijstinfo { font-size: 12px; color: var(--ink-2); }
+#berichtenlijst { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.item { padding: 10px 12px 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; border-left: 4px solid transparent; }
+.item:hover { background: var(--surface-2); }
+.item.gekozen { background: var(--brand-soft); border-left-color: var(--brand); }
+.item.klaar { opacity: .62; }
+.item-kop { display: flex; justify-content: space-between; gap: 8px; }
+.item-naam { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-tijd { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.item-tekst { color: var(--ink-2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0 6px; }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.chip { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; background: #eceff3; color: var(--ink-2); white-space: nowrap; }
+.chip.urg-hoog { background: var(--hoog-bg); color: var(--hoog-ink); font-weight: 600; }
+.chip.urg-normaal { background: var(--normaal-bg); color: var(--normaal-ink); }
+.chip.urg-laag { background: var(--laag-bg); color: var(--laag-ink); }
+.chip.status-goedgekeurd { background: #dcefe0; color: #1c6b36; }
+.chip.status-afgewezen { background: #eceff3; color: var(--ink-2); }
+.leeg { padding: 30px 16px; color: var(--ink-2); text-align: center; }
+
+.detail { overflow-y: auto; padding: 18px 22px 24px; min-width: 0; }
+.detail-kop { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.detail-kop h2 { font-size: 19px; font-weight: 600; }
+.detail-kop .sub { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.kolom { display: grid; gap: 16px; }
+.kaart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.kaart h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--ink-3); font-weight: 700; margin-bottom: 10px; }
+.berichttekst { white-space: pre-wrap; word-wrap: break-word; }
+.analyse-rij { display: grid; grid-template-columns: 150px 1fr; gap: 4px 10px; margin-bottom: 6px; }
+.analyse-rij dt { color: var(--ink-2); }
+.analyse-rij dd { margin: 0; font-weight: 500; }
+dl { margin: 0; }
+.nietgevonden { color: var(--ink-3); font-weight: 400; font-style: italic; }
+.actiebox { background: var(--brand-soft); border-left: 4px solid var(--brand); border-radius: 6px; padding: 9px 12px; margin-top: 10px; }
+.actiebox b { display: block; font-size: 12px; color: var(--brand-dark); margin-bottom: 2px; }
+.reden { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+textarea#concept { width: 100%; min-height: 250px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; line-height: 1.5; background: #fff; }
+textarea#concept:focus { outline: 2px solid var(--series-1); outline-offset: -1px; }
+textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); }
+.concept-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); margin: 6px 0 10px; }
+.concept-meta .gewijzigd { color: #9a4a00; font-weight: 600; }
+.knoppen { display: flex; gap: 8px; flex-wrap: wrap; }
+.knop { border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 8px 14px; font-weight: 600; }
+.knop:hover { background: var(--surface-2); }
+.knop.primair { background: var(--brand); border-color: var(--brand); color: #fff; }
+.knop.primair:hover { background: var(--brand-dark); }
+.knop.gevaar { color: #a31515; }
+.knop.klein { padding: 5px 10px; font-size: 13px; font-weight: 500; }
+.simnote { font-size: 12px; color: var(--ink-2); margin-top: 10px; }
+.statusbalk { border-radius: 7px; padding: 9px 12px; margin-bottom: 10px; font-weight: 600; }
+.statusbalk.goedgekeurd { background: #dcefe0; color: #1c6b36; }
+.statusbalk.afgewezen { background: #eceff3; color: var(--ink-2); }
+.statusbalk small { display: block; font-weight: 400; }
+
+/* Dashboard en uitleg */
+.pagina { height: 100%; overflow-y: auto; padding: 20px 24px 30px; }
+.pagina-binnen { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+.pagina h2 { font-size: 19px; font-weight: 600; }
+.pagina .intro { color: var(--ink-2); margin-top: 2px; }
+.tegels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tegel .getal { font-size: 30px; font-weight: 650; line-height: 1.15; }
+.tegel .label { color: var(--ink-2); font-size: 13px; }
+.tegel .sub { color: var(--ink-3); font-size: 12px; margin-top: 4px; }
+.twee { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+.balkrij { display: grid; grid-template-columns: 150px 1fr 30px; align-items: center; gap: 10px; padding: 4px 0; }
+.balkrij .naam { color: var(--ink-2); font-size: 13px; }
+.balkrij .spoor { height: 16px; }
+.balkrij .balk { height: 16px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.balkrij:hover .balk { filter: brightness(.9); }
+.balkrij .waarde { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.subkop { font-size: 12px; color: var(--ink-3); font-weight: 700; text-transform: uppercase; letter-spacing: .6px; margin: 14px 0 4px; }
+.stapel { display: flex; height: 22px; gap: 2px; border-radius: 4px; overflow: hidden; margin: 6px 0 10px; }
+.stapel div { min-width: 0; }
+.seg-ongewijzigd { background: var(--series-1); } .seg-aangepast { background: var(--series-2); }
+.seg-afgewezen { background: var(--series-3); } .seg-open { background: var(--neutral); }
+.legenda { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 13px; }
+.legenda span.blok { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.legenda b { font-variant-numeric: tabular-nums; }
+.aanname { background: #fff8e6; border: 1px solid #f0d58a; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 13px; }
+.aanname label { display: inline-flex; align-items: center; gap: 6px; margin: 6px 14px 0 0; }
+.aanname input { width: 62px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; }
+.formule { color: var(--ink-2); font-size: 12.5px; margin-top: 8px; }
+.waarschuwing { background: #fff2d1; border: 1px solid #e9c46a; color: #5c3d00; border-radius: 8px; padding: 9px 12px; font-weight: 600; }
+.balkje-acties { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.uitleg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.uitleg-grid ul { margin: 0; padding-left: 18px; }
+.uitleg-grid li { margin-bottom: 6px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #15202b; color: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 80vw; z-index: 10; }
+.toast.zichtbaar { opacity: 1; }
+.fout { max-width: 640px; margin: 60px auto; background: #fff; border: 1px solid #e3a5a5; border-radius: 10px; padding: 20px; }
+#zelftest-uitslag { margin: 16px; padding: 12px; background: #fff; border: 1px solid var(--line); white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12px; }
+@media (max-width: 1100px) { .detail-grid, .twee, .uitleg-grid { grid-template-columns: 1fr; } .tegels { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">ZK</div>
+    <div>
+      <h1>Klantcontact-assistent</h1>
+      <p id="bedrijfsregel">Fictief bedrijf</p>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Onderdelen">
+    <button class="tab actief" data-view="inbox">Inbox <span class="teller" id="open-teller">0</span></button>
+    <button class="tab" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="uitleg">Over deze demo</button>
+  </nav>
+  <div class="demo-label">
+    <strong>Demo-modus: resultaten vooraf gegenereerd</strong>
+    <span id="bronregel"></span>
+  </div>
+</header>
+
+<main id="app">
+  <section class="view actief" id="view-inbox">
+    <div class="lijstkolom">
+      <div class="filters">
+        <input type="search" id="zoek" placeholder="Zoek op naam, tekst of nummer" aria-label="Zoeken">
+        <div class="filterrij">
+          <select id="filter-status" aria-label="Status">
+            <option value="">Status: alle</option>
+            <option value="open">Open</option>
+            <option value="goedgekeurd">Goedgekeurd</option>
+            <option value="afgewezen">Afgewezen</option>
+          </select>
+          <select id="filter-categorie" aria-label="Categorie"><option value="">Categorie: alle</option></select>
+          <select id="sortering" aria-label="Sortering">
+            <option value="urgentie">Op urgentie</option>
+            <option value="nieuwste">Op tijd</option>
+          </select>
+        </div>
+        <div class="lijstinfo" id="lijstinfo"></div>
+      </div>
+      <ul id="berichtenlijst"></ul>
+    </div>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <section class="view" id="view-dashboard"><div class="pagina"><div class="pagina-binnen" id="dashboard"></div></div></section>
+
+  <section class="view" id="view-uitleg"><div class="pagina"><div class="pagina-binnen">
+    <div>
+      <h2>Over deze demo</h2>
+      <p class="intro">Wat je hier ziet, wat echt werkt en wat is nagespeeld.</p>
+    </div>
+    <div class="uitleg-grid">
+      <div class="kaart">
+        <h3>Wat de assistent doet</h3>
+        <ul>
+          <li>Leest elk binnengekomen bericht (e-mail, WhatsApp, contactformulier).</li>
+          <li>Bepaalt de <b>categorie</b> en de <b>urgentie</b>.</li>
+          <li>Haalt <b>naam, opdracht- of factuurnummer en datum</b> uit de tekst.</li>
+          <li>Stelt een <b>vervolgactie</b> voor en schrijft een <b>conceptantwoord</b>.</li>
+          <li>Een medewerker past aan, keurt goed of wijst af. Er gaat niets de deur uit zonder mens.</li>
+        </ul>
+      </div>
+      <div class="kaart">
+        <h3>Wat is echt en wat is gesimuleerd</h3>
+        <ul>
+          <li><b>Fictief:</b> het bedrijf, alle klanten, berichten, nummers en adressen zijn verzonnen.</li>
+          <li><b>Vooraf gegenereerd:</b> de analyses en concepten zijn vooraf gemaakt en uit een lokaal bestand geladen. Deze pagina roept zelf geen AI aan. <span id="uitleg-bron"></span></li>
+          <li><b>Gesimuleerd:</b> verzenden. Bij "Goedkeuren" wordt niets verstuurd; alleen de status verandert.</li>
+          <li><b>Echt:</b> bewerken, goedkeuren en afwijzen werken, en het dashboard rekent met wat jij in deze sessie klikt.</li>
+          <li><b>Aanname:</b> de tijdwinst is een rekensom met instelbare minuten per bericht, geen meting.</li>
+          <li><b>Lokaal:</b> alles draait in deze browser. Er gaat geen data naar internet. Je keuzes worden alleen in deze browser bewaard.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div></section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/resultaten.js" charset="utf-8"></script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.KLANTCONTACT_DATA;
+  if (!DATA || !DATA.berichten) {
+    document.getElementById('app').innerHTML = '<div class="fout"><h2>Demodata niet gevonden</h2><p>Het bestand <code>data/resultaten.js</code> ontbreekt of is beschadigd. Zet het terug naast <code>index.html</code>, of maak het opnieuw met <code>py -m pipeline</code>.</p></div>';
+    return;
+  }
+
+  var CATEGORIE = { storing: 'Storing', afspraak: 'Afspraak', offerte: 'Offerte', factuur: 'Factuur en betaling', klacht: 'Klacht', contract: 'Onderhoudscontract', vraag: 'Algemene vraag', overig: 'Overig' };
+  var KANAAL = { email: 'E-mail', whatsapp: 'WhatsApp', formulier: 'Contactformulier' };
+  var URGENTIE = { hoog: 'Hoog', normaal: 'Normaal', laag: 'Laag' };
+  var URG_VOLGORDE = { hoog: 0, normaal: 1, laag: 2 };
+  var DAGEN = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+  var MAANDEN = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  var OPSLAG_SLEUTEL = 'klantcontact-demo-v1';
+  var STANDAARD_AANNAME = { handmatig: 4, controleren: 1, aanpassen: 1.5 };
+
+  var berichten = DATA.berichten;
+  var zelftest = /[?&]zelftest=1/.test(location.search);
+  var bewaren = !zelftest;
+  var staat = laadStaat();
+  var gekozenId = null;
+
+  // ---------- hulpfuncties ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) { return String(s || '').replace(/\r\n/g, '\n').trim(); }
+  function getal(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
+  function tijdLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
+    if (!m) { return ''; }
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return DAGEN[d.getDay()] + ' ' + (+m[3]) + ' ' + MAANDEN[+m[2] - 1] + ' ' + m[4] + ':' + m[5];
+  }
+  function nuTijd() {
+    var d = new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function laadStaat() {
+    var leeg = { items: {}, aanname: { handmatig: 4, controleren: 1, aanpassen: 1.5 }, voorbeeldsessie: false };
+    if (!bewaren) { return leeg; }
+    try {
+      var ruw = window.localStorage.getItem(OPSLAG_SLEUTEL);
+      if (ruw) {
+        var s = JSON.parse(ruw);
+        if (s && s.items && s.aanname) { return s; }
+      }
+    } catch (e) { /* opslag niet beschikbaar: we werken dan alleen in het geheugen */ }
+    return leeg;
+  }
+  function bewaarStaat() {
+    if (!bewaren) { return; }
+    try { window.localStorage.setItem(OPSLAG_SLEUTEL, JSON.stringify(staat)); } catch (e) { /* negeren */ }
+  }
+  function itemStaat(id) { return staat.items[id] || { status: 'open' }; }
+  function vind(id) { for (var i = 0; i < berichten.length; i++) { if (berichten[i].id === id) { return berichten[i]; } } return null; }
+  var toastTimer = null;
+  function toast(tekst) {
+    var t = $('toast');
+    t.textContent = tekst;
+    t.classList.add('zichtbaar');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('zichtbaar'); }, 3800);
+  }
+
+  // ---------- tellingen ----------
+  function tellingen() {
+    var t = { totaal: berichten.length, open: 0, ongewijzigd: 0, aangepast: 0, afgewezen: 0 };
+    berichten.forEach(function (b) {
+      var s = itemStaat(b.id);
+      if (s.status === 'goedgekeurd') { if (s.bewerkt) { t.aangepast++; } else { t.ongewijzigd++; } }
+      else if (s.status === 'afgewezen') { t.afgewezen++; }
+      else { t.open++; }
+    });
+    t.beoordeeld = t.ongewijzigd + t.aangepast + t.afgewezen;
+    t.aandeelOngewijzigd = t.beoordeeld ? Math.round(100 * t.ongewijzigd / t.beoordeeld) : null;
+    var a = staat.aanname;
+    t.winstMin = Math.max(0, t.ongewijzigd * (a.handmatig - a.controleren)) + Math.max(0, t.aangepast * (a.handmatig - a.controleren - a.aanpassen));
+    return t;
+  }
+
+  // ---------- inbox: lijst ----------
+  function gefilterd() {
+    var zoek = $('zoek').value.toLowerCase().trim();
+    var fStatus = $('filter-status').value;
+    var fCat = $('filter-categorie').value;
+    var lijst = berichten.filter(function (b) {
+      if (fStatus && itemStaat(b.id).status !== fStatus) { return false; }
+      if (fCat && b.categorie !== fCat) { return false; }
+      if (zoek) {
+        var hooi = [b.afzender, b.onderwerp, b.tekst, b.gegevens && b.gegevens.naam, b.gegevens && b.gegevens.ordernummer].join(' ').toLowerCase();
+        if (hooi.indexOf(zoek) === -1) { return false; }
+      }
+      return true;
+    });
+    var sort = $('sortering').value;
+    lijst.sort(function (x, y) {
+      if (sort === 'urgentie') {
+        var ox = itemStaat(x.id).status === 'open' ? 0 : 1, oy = itemStaat(y.id).status === 'open' ? 0 : 1;
+        if (ox !== oy) { return ox - oy; }
+        var u = URG_VOLGORDE[x.urgentie] - URG_VOLGORDE[y.urgentie];
+        if (u !== 0) { return u; }
+      }
+      return x.ontvangen < y.ontvangen ? 1 : (x.ontvangen > y.ontvangen ? -1 : 0);
+    });
+    return lijst;
+  }
+  function toonLijst() {
+    var lijst = gefilterd();
+    var html = lijst.map(function (b) {
+      var s = itemStaat(b.id);
+      var naam = (b.gegevens && b.gegevens.naam) || b.afzender;
+      var regel = b.onderwerp ? b.onderwerp : b.tekst.replace(/\s+/g, ' ');
+      var statusChip = '';
+      if (s.status === 'goedgekeurd') { statusChip = '<span class="chip status-goedgekeurd">✓ Goedgekeurd' + (s.bewerkt ? ' (aangepast)' : '') + '</span>'; }
+      if (s.status === 'afgewezen') { statusChip = '<span class="chip status-afgewezen">✕ Afgewezen</span>'; }
+      return '<li class="item' + (b.id === gekozenId ? ' gekozen' : '') + (s.status !== 'open' ? ' klaar' : '') + '" data-id="' + b.id + '" tabindex="0">' +
+        '<div class="item-kop"><span class="item-naam">' + esc(naam) + '</span><span class="item-tijd">' + esc(tijdLabel(b.ontvangen)) + '</span></div>' +
+        '<div class="item-tekst">' + esc(regel) + '</div>' +
+        '<div class="chips"><span class="chip urg-' + esc(b.urgentie) + '">' + esc(URGENTIE[b.urgentie] || b.urgentie) + '</span>' +
+        '<span class="chip">' + esc(CATEGORIE[b.categorie] || b.categorie) + '</span>' +
+        '<span class="chip">' + esc(KANAAL[b.kanaal] || b.kanaal) + '</span>' + statusChip + '</div></li>';
+    }).join('');
+    $('berichtenlijst').innerHTML = html || '<li class="leeg">Geen berichten met deze filters.</li>';
+    var t = tellingen();
+    $('lijstinfo').textContent = lijst.length + ' van ' + t.totaal + ' berichten getoond · ' + t.open + ' open';
+    $('open-teller').textContent = t.open;
+  }
+
+  // ---------- inbox: detail ----------
+  function veld(waarde) { return waarde ? esc(waarde) : '<span class="nietgevonden">niet gevonden in bericht</span>'; }
+  function toonDetail() {
+    var b = vind(gekozenId);
+    var el = $('detail');
+    if (!b) { el.innerHTML = '<div class="leeg">Kies links een bericht.</div>'; return; }
+    var s = itemStaat(b.id);
+    var g = b.gegevens || {};
+    var open = s.status === 'open';
+    var conceptTekst = (s.tekst != null) ? s.tekst : b.concept;
+    var geenAntwoord = !norm(b.concept);
+
+    var statusHtml = '';
+    if (s.status === 'goedgekeurd') {
+      statusHtml = '<div class="statusbalk goedgekeurd">✓ Goedgekeurd' + (s.bewerkt ? ' na aanpassing' : ' zonder wijziging') + (s.tijd ? ' om ' + esc(s.tijd) : '') +
+        '<small>' + (s.gesimuleerd ? 'Voorbeeldsessie: deze beoordeling is gesimuleerd. ' : '') + 'Verzenden is gesimuleerd: er is niets verstuurd.</small></div>';
+    } else if (s.status === 'afgewezen') {
+      statusHtml = '<div class="statusbalk afgewezen">✕ Concept afgewezen' + (s.tijd ? ' om ' + esc(s.tijd) : '') +
+        '<small>' + (s.gesimuleerd ? 'Voorbeeldsessie: deze beoordeling is gesimuleerd. ' : '') + 'De medewerker handelt dit bericht zelf af.</small></div>';
+    }
+    var knoppen = open
+      ? '<button class="knop primair" id="btn-goed">' + (geenAntwoord ? 'Akkoord: geen antwoord sturen' : 'Goedkeuren en versturen') + '</button>' +
+        '<button class="knop gevaar" id="btn-af">Afwijzen</button>' +
+        (geenAntwoord ? '' : '<button class="knop" id="btn-herstel">Concept herstellen</button>')
+      : '<button class="knop" id="btn-heropen">Heropenen</button>';
+
+    el.innerHTML =
+      '<div class="detail-kop"><div><h2>' + esc(b.onderwerp || ('Bericht via ' + (KANAAL[b.kanaal] || b.kanaal))) + '</h2>' +
+      '<div class="sub">' + esc(b.afzender) + ' · ' + esc(b.contact || '') + ' · ' + esc(KANAAL[b.kanaal] || b.kanaal) + ' · ' + esc(tijdLabel(b.ontvangen)) + '</div></div>' +
+      '<div class="chips"><span class="chip urg-' + esc(b.urgentie) + '">Urgentie: ' + esc(URGENTIE[b.urgentie] || b.urgentie) + '</span><span class="chip">' + esc(CATEGORIE[b.categorie] || b.categorie) + '</span></div></div>' +
+      '<div class="detail-grid"><div class="kolom">' +
+        '<div class="kaart"><h3>Bericht van de klant</h3><div class="berichttekst">' + esc(b.tekst) + '</div></div>' +
+        '<div class="kaart"><h3>Analyse door de assistent</h3><dl>' +
+          '<div class="analyse-rij"><dt>Categorie</dt><dd>' + esc(CATEGORIE[b.categorie] || b.categorie) + '</dd></div>' +
+          '<div class="analyse-rij"><dt>Urgentie</dt><dd>' + esc(URGENTIE[b.urgentie] || b.urgentie) + '</dd></div>' +
+          '<div class="analyse-rij"><dt>Naam</dt><dd>' + veld(g.naam) + '</dd></div>' +
+          '<div class="analyse-rij"><dt>Opdracht-/factuurnr.</dt><dd>' + veld(g.ordernummer) + '</dd></div>' +
+          '<div class="analyse-rij"><dt>Genoemde datum</dt><dd>' + veld(g.datum) + '</dd></div></dl>' +
+          '<div class="actiebox"><b>Voorgestelde actie</b>' + esc(b.actie) + '</div>' +
+          (b.reden ? '<p class="reden"><b>Waarom:</b> ' + esc(b.reden) + '</p>' : '') +
+        '</div></div>' +
+      '<div class="kolom"><div class="kaart"><h3>Conceptantwoord</h3>' + statusHtml +
+        (geenAntwoord && open ? '<p class="reden" style="margin:0 0 8px">De assistent stelt voor om <b>geen antwoord</b> te sturen. Typ hieronder een antwoord als je dat toch wilt.</p>' : '') +
+        '<textarea id="concept" spellcheck="false" aria-label="Conceptantwoord"' + (open ? '' : ' readonly') + '>' + esc(conceptTekst) + '</textarea>' +
+        '<div class="concept-meta"><span id="wijzig-indicator"></span><span>Antwoord via ' + esc(KANAAL[b.kanaal] || b.kanaal) + '</span></div>' +
+        '<div class="knoppen">' + knoppen + '</div>' +
+        '<p class="simnote">Verzenden is gesimuleerd: bij goedkeuren wordt er niets verstuurd.</p>' +
+      '</div></div></div>';
+
+    var ta = $('concept');
+    function indicator() {
+      var gewijzigd = norm(ta.value) !== norm(b.concept);
+      $('wijzig-indicator').innerHTML = open ? (gewijzigd ? '<span class="gewijzigd">Aangepast door medewerker</span>' : 'Ongewijzigd concept') : '';
+    }
+    indicator();
+    if (open) {
+      ta.addEventListener('input', function () {
+        staat.items[b.id] = { status: 'open', tekst: ta.value };
+        bewaarStaat();
+        indicator();
+      });
+      $('btn-goed').addEventListener('click', function () { beoordeel(b.id, 'goedgekeurd', ta.value); });
+      $('btn-af').addEventListener('click', function () { beoordeel(b.id, 'afgewezen', ta.value); });
+      if ($('btn-herstel')) {
+        $('btn-herstel').addEventListener('click', function () {
+          delete staat.items[b.id];
+          bewaarStaat();
+          toonDetail();
+          toast('Het oorspronkelijke concept is teruggezet.');
+        });
+      }
+    } else {
+      $('btn-heropen').addEventListener('click', function () {
+        staat.items[b.id] = { status: 'open', tekst: s.tekst };
+        bewaarStaat();
+        allesVerversen();
+      });
+    }
+  }
+
+  function beoordeel(id, status, tekst) {
+    var b = vind(id);
+    var bewerkt = norm(tekst) !== norm(b.concept);
+    staat.items[id] = { status: status, bewerkt: status === 'goedgekeurd' && bewerkt, tekst: tekst, tijd: nuTijd() };
+    bewaarStaat();
+    toast(status === 'goedgekeurd'
+      ? 'Goedgekeurd' + (bewerkt ? ' (aangepast)' : '') + '. Verzenden is gesimuleerd: er is niets verstuurd.'
+      : 'Concept afgewezen. Dit bericht handel je zelf af.');
+    // spring naar het volgende open bericht in de huidige lijst
+    var lijst = gefilterd().filter(function (x) { return itemStaat(x.id).status === 'open'; });
+    if (lijst.length) { gekozenId = lijst[0].id; }
+    allesVerversen();
+  }
+
+  // ---------- dashboard ----------
+  function telPer(sleutel) {
+    var uit = {};
+    berichten.forEach(function (b) { uit[b[sleutel]] = (uit[b[sleutel]] || 0) + 1; });
+    return uit;
+  }
+  function balken(tellingenObj, labels, volgorde) {
+    var sleutels = volgorde || Object.keys(tellingenObj).sort(function (a, b) { return tellingenObj[b] - tellingenObj[a]; });
+    var max = 1;
+    sleutels.forEach(function (k) { max = Math.max(max, tellingenObj[k] || 0); });
+    return sleutels.map(function (k) {
+      var n = tellingenObj[k] || 0;
+      var pct = Math.round(100 * n / berichten.length);
+      return '<div class="balkrij" title="' + esc(labels[k] || k) + ': ' + n + ' berichten (' + pct + '% van het totaal)">' +
+        '<span class="naam">' + esc(labels[k] || k) + '</span><span class="spoor"><div class="balk" style="width:' + (100 * n / max) + '%"></div></span><span class="waarde">' + n + '</span></div>';
+    }).join('');
+  }
+  function toonDashboard() {
+    var t = tellingen();
+    var a = staat.aanname;
+    function seg(klasse, n, naam) { return n ? '<div class="' + klasse + '" style="flex:' + n + '" title="' + naam + ': ' + n + '"></div>' : ''; }
+    $('dashboard').innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h2>Dashboard</h2>' +
+      '<p class="intro">Gebaseerd op de ' + t.totaal + ' demoberichten en op wat er in deze sessie is beoordeeld.</p></div>' +
+      '<div class="balkje-acties"><button class="knop klein" id="btn-voorbeeld">Voorbeeldsessie laden (gesimuleerd)</button><button class="knop klein" id="btn-reset">Demo resetten</button></div></div>' +
+      (staat.voorbeeldsessie ? '<div class="waarschuwing">Let op: dit dashboard bevat gesimuleerde beoordelingen uit de voorbeeldsessie. Dit zijn geen echte resultaten.</div>' : '') +
+      '<div class="tegels">' +
+        '<div class="kaart tegel"><div class="getal">' + t.totaal + '</div><div class="label">Berichten in de inbox</div><div class="sub">e-mail, WhatsApp en contactformulier</div></div>' +
+        '<div class="kaart tegel"><div class="getal">' + t.beoordeeld + ' <span style="font-size:16px;color:var(--ink-3)">van ' + t.totaal + '</span></div><div class="label">Beoordeeld door een medewerker</div><div class="sub">' + t.open + ' nog open</div></div>' +
+        '<div class="kaart tegel"><div class="getal">' + (t.aandeelOngewijzigd === null ? '–' : t.aandeelOngewijzigd + '%') + '</div><div class="label">Goedgekeurd zonder wijziging</div><div class="sub">' + (t.beoordeeld ? t.ongewijzigd + ' van ' + t.beoordeeld + ' beoordeelde berichten' : 'nog niets beoordeeld') + '</div></div>' +
+        '<div class="kaart tegel"><div class="getal">' + getal(t.winstMin) + ' <span style="font-size:16px;color:var(--ink-3)">min</span></div><div class="label">Geschatte tijdwinst</div><div class="sub">rekensom op basis van een aanname, geen meting</div></div>' +
+      '</div>' +
+      '<div class="twee">' +
+        '<div class="kaart"><h3>Aantal berichten per categorie</h3>' + balken(telPer('categorie'), CATEGORIE) +
+          '<div class="subkop">Per urgentie</div>' + balken(telPer('urgentie'), URGENTIE, ['hoog', 'normaal', 'laag']) +
+          '<div class="subkop">Per kanaal</div>' + balken(telPer('kanaal'), KANAAL) + '</div>' +
+        '<div class="kolom">' +
+          '<div class="kaart"><h3>Wat gebeurde er met de concepten</h3>' +
+            '<div class="stapel">' + seg('seg-ongewijzigd', t.ongewijzigd, 'Goedgekeurd zonder wijziging') + seg('seg-aangepast', t.aangepast, 'Goedgekeurd na aanpassing') + seg('seg-afgewezen', t.afgewezen, 'Afgewezen') + seg('seg-open', t.open, 'Nog open') + '</div>' +
+            '<div class="legenda">' +
+              '<div><span class="blok seg-ongewijzigd"></span>Goedgekeurd zonder wijziging <b>' + t.ongewijzigd + '</b></div>' +
+              '<div><span class="blok seg-aangepast"></span>Goedgekeurd na aanpassing <b>' + t.aangepast + '</b></div>' +
+              '<div><span class="blok seg-afgewezen"></span>Afgewezen <b>' + t.afgewezen + '</b></div>' +
+              '<div><span class="blok seg-open"></span>Nog open <b>' + t.open + '</b></div></div></div>' +
+          '<div class="kaart"><h3>Geschatte tijdwinst: zo is het berekend</h3>' +
+            '<p><b>' + getal(t.winstMin) + ' minuten</b> in deze sessie.</p>' +
+            '<div class="aanname"><b>Aanname (zelf aan te passen, niet gemeten):</b><br>' +
+              '<label>Zelf beantwoorden <input type="number" id="a-handmatig" min="0" step="0.5" value="' + a.handmatig + '"> min</label>' +
+              '<label>Concept controleren <input type="number" id="a-controleren" min="0" step="0.5" value="' + a.controleren + '"> min</label>' +
+              '<label>Extra bij aanpassen <input type="number" id="a-aanpassen" min="0" step="0.5" value="' + a.aanpassen + '"> min</label>' +
+              '<div class="formule">Zonder wijziging goedgekeurd: ' + t.ongewijzigd + ' × (' + getal(a.handmatig) + ' − ' + getal(a.controleren) + ') min. ' +
+              'Na aanpassing goedgekeurd: ' + t.aangepast + ' × (' + getal(a.handmatig) + ' − ' + getal(a.controleren) + ' − ' + getal(a.aanpassen) + ') min. ' +
+              'Afgewezen of nog open: geen tijdwinst. Meet in een pilot de echte tijden bij het eigen team.</div></div></div>' +
+        '</div></div>';
+
+    ['handmatig', 'controleren', 'aanpassen'].forEach(function (k) {
+      $('a-' + k).addEventListener('change', function () {
+        var v = parseFloat(String(this.value).replace(',', '.'));
+        staat.aanname[k] = (isFinite(v) && v >= 0) ? v : STANDAARD_AANNAME[k];
+        bewaarStaat();
+        toonDashboard();
+      });
+    });
+    $('btn-voorbeeld').addEventListener('click', laadVoorbeeldsessie);
+    $('btn-reset').addEventListener('click', resetDemo);
+  }
+  function laadVoorbeeldsessie() {
+    staat.items = {};
+    berichten.forEach(function (b, i) {
+      if (i % 8 === 7) { staat.items[b.id] = { status: 'afgewezen', bewerkt: false, tekst: b.concept, gesimuleerd: true }; }
+      else if (i % 4 === 1) { staat.items[b.id] = { status: 'goedgekeurd', bewerkt: true, tekst: b.concept, gesimuleerd: true }; }
+      else if (i < 32) { staat.items[b.id] = { status: 'goedgekeurd', bewerkt: false, tekst: b.concept, gesimuleerd: true }; }
+    });
+    staat.voorbeeldsessie = true;
+    bewaarStaat();
+    allesVerversen();
+    toast('Voorbeeldsessie geladen: deze beoordelingen zijn gesimuleerd.');
+  }
+  function resetDemo() {
+    staat = { items: {}, aanname: { handmatig: 4, controleren: 1, aanpassen: 1.5 }, voorbeeldsessie: false };
+    bewaarStaat();
+    gekozenId = gefilterd().length ? gefilterd()[0].id : null;
+    allesVerversen();
+    toast('Demo gereset: alle berichten staan weer open.');
+  }
+
+  // ---------- algemeen ----------
+  function allesVerversen() { toonLijst(); toonDetail(); toonDashboard(); }
+  function toonView(naam) {
+    Array.prototype.forEach.call(document.querySelectorAll('.view'), function (v) { v.classList.toggle('actief', v.id === 'view-' + naam); });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) { t.classList.toggle('actief', t.getAttribute('data-view') === naam); });
+    if (naam === 'dashboard') { toonDashboard(); }
+  }
+
+  function start() {
+    var meta = DATA.meta || {};
+    $('bedrijfsregel').textContent = (meta.bedrijf || 'Demo-bedrijf') + ' · fictief bedrijf';
+    $('bronregel').textContent = meta.bron_label ? 'Bron: ' + meta.bron_label : '';
+    $('uitleg-bron').textContent = meta.bron_label ? 'Bron van deze set: ' + meta.bron_label + '.' : '';
+    var sel = $('filter-categorie');
+    Object.keys(CATEGORIE).forEach(function (k) {
+      var o = document.createElement('option'); o.value = k; o.textContent = CATEGORIE[k]; sel.appendChild(o);
+    });
+    ['zoek', 'filter-status', 'filter-categorie', 'sortering'].forEach(function (id) {
+      $(id).addEventListener('input', toonLijst);
+    });
+    $('berichtenlijst').addEventListener('click', function (e) {
+      var li = e.target.closest ? e.target.closest('.item') : null;
+      if (li) { gekozenId = +li.getAttribute('data-id'); toonLijst(); toonDetail(); }
+    });
+    $('berichtenlijst').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.classList.contains('item')) { e.target.click(); }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      t.addEventListener('click', function () { toonView(t.getAttribute('data-view')); });
+    });
+    var eerste = gefilterd();
+    gekozenId = eerste.length ? eerste[0].id : null;
+    allesVerversen();
+    // index.html#dashboard of #uitleg opent direct dat onderdeel
+    var hash = location.hash.replace('#', '');
+    if (hash === 'dashboard' || hash === 'uitleg') { toonView(hash); }
+    if (zelftest) { draaiZelftest(); }
+  }
+
+  // ---------- zelftest (alleen met ?zelftest=1; raakt de opgeslagen demo niet aan) ----------
+  function draaiZelftest() {
+    var regels = [], fouten = 0;
+    function check(naam, ok, extra) { if (!ok) { fouten++; } regels.push((ok ? 'OK   ' : 'FOUT ') + naam + (extra ? ' [' + extra + ']' : '')); }
+    try {
+      check('40 berichten geladen', berichten.length === 40, berichten.length);
+      check('lijst toont 40 items', document.querySelectorAll('#berichtenlijst .item').length === 40);
+      check('elk bericht heeft categorie, urgentie, actie', berichten.every(function (b) { return CATEGORIE[b.categorie] && URGENTIE[b.urgentie] && b.actie; }));
+      check('demo-label zichtbaar', document.querySelector('.demo-label strong').textContent === 'Demo-modus: resultaten vooraf gegenereerd');
+      check('eerste bericht is urgentie hoog', vind(gekozenId).urgentie === 'hoog');
+      var eersteId = gekozenId;
+      check('detail toont concept', norm($('concept').value) === norm(vind(eersteId).concept));
+      $('btn-goed').click();
+      check('goedkeuren zonder wijziging', itemStaat(eersteId).status === 'goedgekeurd' && itemStaat(eersteId).bewerkt === false);
+      check('springt naar volgend open bericht', gekozenId !== eersteId && itemStaat(gekozenId).status === 'open');
+      var tweedeId = gekozenId;
+      $('concept').value = $('concept').value + '\nExtra zin van de medewerker.';
+      $('concept').dispatchEvent(new Event('input'));
+      check('wijziging wordt gemeld', $('wijzig-indicator').textContent === 'Aangepast door medewerker');
+      $('btn-goed').click();
+      check('goedkeuren na aanpassing', itemStaat(tweedeId).status === 'goedgekeurd' && itemStaat(tweedeId).bewerkt === true);
+      var derdeId = gekozenId;
+      $('btn-af').click();
+      check('afwijzen', itemStaat(derdeId).status === 'afgewezen');
+      var t = tellingen();
+      check('tellingen 1/1/1', t.ongewijzigd === 1 && t.aangepast === 1 && t.afgewezen === 1 && t.open === 37);
+      check('aandeel ongewijzigd 33%', t.aandeelOngewijzigd === 33, t.aandeelOngewijzigd);
+      check('tijdwinst 4,5 min', Math.abs(t.winstMin - 4.5) < 1e-9, t.winstMin);
+      toonView('dashboard');
+      check('dashboard toont 4 tegels', document.querySelectorAll('#dashboard .tegel').length === 4);
+      check('dashboard toont 8 categoriebalken', document.querySelectorAll('#dashboard .twee > .kaart .balkrij').length === 8 + 3 + 3);
+      $('filter-status').value = 'goedgekeurd'; toonLijst();
+      check('filter goedgekeurd toont 2', document.querySelectorAll('#berichtenlijst .item').length === 2);
+      $('filter-status').value = ''; $('zoek').value = 'ZK-41872'; toonLijst();
+      check('zoeken op opdrachtnummer', document.querySelectorAll('#berichtenlijst .item').length === 1);
+      $('zoek').value = ''; toonLijst();
+      $('btn-voorbeeld').click();
+      t = tellingen();
+      check('voorbeeldsessie 20/10/5/5', t.ongewijzigd === 20 && t.aangepast === 10 && t.afgewezen === 5 && t.open === 5, [t.ongewijzigd, t.aangepast, t.afgewezen, t.open].join('/'));
+      check('waarschuwing gesimuleerd zichtbaar', !!document.querySelector('#dashboard .waarschuwing'));
+      $('btn-reset').click();
+      t = tellingen();
+      check('reset zet alles open', t.open === 40 && !staat.voorbeeldsessie);
+      toonView('inbox');
+    } catch (e) {
+      fouten++; regels.push('FOUT uitzondering: ' + e.message);
+    }
+    var pre = document.createElement('pre');
+    pre.id = 'zelftest-uitslag';
+    pre.textContent = regels.join('\n') + '\n' + (fouten ? 'ZELFTEST MISLUKT: ' + fouten + ' fout(en)' : 'ZELFTEST GESLAAGD: ' + regels.length + ' controles');
+    document.body.appendChild(pre);
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
