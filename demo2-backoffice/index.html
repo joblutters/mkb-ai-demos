@@ -1,0 +1,3554 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backoffice-assistent · demo</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7; --surface: #ffffff; --surface-2: #f8f9fb;
+  --ink: #15202b; --ink-2: #51606f; --ink-3: #7a8794; --line: #dde2e8;
+  --brand: #0e5a63; --brand-dark: #0a444b; --brand-soft: #e3f1f2;
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --neutral: #c5ccd4;
+  --conflict-bg: #fde7e7; --conflict-ink: #a31515; --ontbreekt-bg: #fff2d1; --ontbreekt-ink: #7a5200;
+  --letop-bg: #e3eefb; --letop-ink: #184f95; --goed-bg: #e4f3e8; --goed-ink: #1c6b36;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 14px; line-height: 1.45; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+h1, h2, h3, p { margin: 0; }
+.top { display: flex; align-items: center; gap: 20px; padding: 0 20px; height: 58px; background: var(--brand); color: #fff; flex: none; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 34px; height: 34px; border-radius: 8px; background: #fff; color: var(--brand); font-weight: 700; display: grid; place-items: center; letter-spacing: .5px; }
+.brand h1 { font-size: 16px; font-weight: 600; }
+.brand p { font-size: 12px; opacity: .85; }
+.tabs { display: flex; gap: 4px; margin-left: 12px; }
+.tab { background: transparent; border: 0; color: #fff; opacity: .8; padding: 8px 14px; border-radius: 6px; font-weight: 600; }
+.tab:hover { opacity: 1; background: rgba(255,255,255,.1); }
+.tab.actief { opacity: 1; background: rgba(255,255,255,.18); }
+.tab .teller { background: #fff; color: var(--brand); border-radius: 10px; padding: 0 7px; font-size: 12px; margin-left: 6px; }
+.demo-label { margin-left: auto; text-align: right; }
+.demo-label strong { display: inline-block; background: #ffd166; color: #3d2c00; padding: 4px 10px; border-radius: 4px; font-size: 12.5px; font-weight: 700; }
+.demo-label span { display: block; font-size: 11px; opacity: .85; margin-top: 2px; }
+main { flex: 1; min-height: 0; }
+.view { display: none; height: 100%; }
+.view.actief { display: block; }
+#view-werkbak.actief { display: grid; grid-template-columns: 350px 1fr; }
+.lijstkolom { border-right: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-height: 0; }
+.filters { padding: 10px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.filters input, .filters select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.filterrij { display: grid; grid-template-columns: 1fr 1.25fr 1.1fr; gap: 6px; }
+.filterrij select { font-size: 12.5px; padding: 6px 4px; }
+.lijstinfo { font-size: 12px; color: var(--ink-2); }
+#lijst { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.item { padding: 10px 12px 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; border-left: 4px solid transparent; }
+.item:hover { background: var(--surface-2); }
+.item.gekozen { background: var(--brand-soft); border-left-color: var(--brand); }
+.item.klaar { opacity: .62; }
+.item-kop { display: flex; justify-content: space-between; gap: 8px; }
+.item-naam { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-id { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.chip { font-size: 11.5px; padding: 1px 8px; border-radius: 10px; background: #eceff3; color: var(--ink-2); white-space: nowrap; }
+.chip.conflict { background: var(--conflict-bg); color: var(--conflict-ink); font-weight: 600; }
+.chip.ontbreekt { background: var(--ontbreekt-bg); color: var(--ontbreekt-ink); font-weight: 600; }
+.chip.let_op { background: var(--letop-bg); color: var(--letop-ink); }
+.chip.schoon, .chip.status-goedgekeurd { background: var(--goed-bg); color: var(--goed-ink); }
+.leeg { padding: 30px 16px; color: var(--ink-2); text-align: center; }
+.detail { overflow-y: auto; padding: 18px 22px 24px; min-width: 0; }
+.detail-kop { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.detail-kop h2 { font-size: 19px; font-weight: 600; }
+.detail-kop .sub { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.kolom { display: grid; gap: 16px; }
+.kaart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.kaart h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--ink-3); font-weight: 700; margin-bottom: 10px; }
+pre.doctekst { margin: 0; white-space: pre-wrap; word-wrap: break-word; font-family: Consolas, "Courier New", monospace; font-size: 12.5px; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+dl { margin: 0; }
+.veldrij { display: grid; grid-template-columns: 160px 1fr; gap: 4px 10px; padding: 3px 0; }
+.veldrij dt { color: var(--ink-2); }
+.veldrij dd { margin: 0; font-weight: 500; word-break: break-word; }
+.veldrij.gemarkeerd dd { background: #fff7e8; border-radius: 4px; padding: 0 4px; margin-left: -4px; }
+.nietgevonden { color: var(--conflict-ink); font-weight: 400; font-style: italic; }
+.melding { display: grid; grid-template-columns: 86px 1fr; gap: 10px; align-items: start; padding: 8px 10px; border-radius: 6px; margin-bottom: 6px; }
+.melding b { font-size: 12px; }
+.melding.conflict { background: var(--conflict-bg); color: var(--conflict-ink); }
+.melding.ontbreekt { background: var(--ontbreekt-bg); color: var(--ontbreekt-ink); }
+.melding.let_op { background: var(--letop-bg); color: var(--letop-ink); }
+.geenmelding { background: var(--goed-bg); color: var(--goed-ink); padding: 8px 10px; border-radius: 6px; font-weight: 600; }
+.boekform { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.boekform label { display: grid; gap: 2px; font-size: 12px; color: var(--ink-2); }
+.boekform label.breed { grid-column: 1 / -1; }
+.boekform input { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font-size: 14px; color: var(--ink); }
+.boekform input:focus { outline: 2px solid var(--series-1); outline-offset: -1px; }
+.boekform input[readonly] { background: var(--surface-2); color: var(--ink-2); }
+.boekform input.gewijzigd { border-color: #d99a3d; background: #fff7e8; }
+.boek-meta { font-size: 12px; color: var(--ink-2); margin: 8px 0; }
+.boek-meta .gewijzigd { color: #9a4a00; font-weight: 600; }
+.controle { display: flex; gap: 8px; align-items: center; background: #fff7e8; border: 1px solid #e5b96a; border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-weight: 600; color: #6b3d00; }
+.knoppen { display: flex; gap: 8px; flex-wrap: wrap; }
+.knop { border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 8px 14px; font-weight: 600; }
+.knop:hover:not(:disabled) { background: var(--surface-2); }
+.knop.primair { background: var(--brand); border-color: var(--brand); color: #fff; }
+.knop.primair:hover:not(:disabled) { background: var(--brand-dark); }
+.knop.gevaar { color: #a31515; }
+.knop.klein { padding: 5px 10px; font-size: 13px; font-weight: 500; }
+.simnote { font-size: 12px; color: var(--ink-2); margin-top: 10px; }
+.statusbalk { border-radius: 7px; padding: 9px 12px; margin-bottom: 10px; font-weight: 600; }
+.statusbalk.goedgekeurd { background: var(--goed-bg); color: var(--goed-ink); }
+.statusbalk.afgewezen { background: #eceff3; color: var(--ink-2); }
+.statusbalk small { display: block; font-weight: 400; }
+.pagina { height: 100%; overflow-y: auto; padding: 20px 24px 30px; }
+.pagina-binnen { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+.pagina h2 { font-size: 19px; font-weight: 600; }
+.pagina .intro { color: var(--ink-2); margin-top: 2px; }
+.tegels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tegel .getal { font-size: 30px; font-weight: 650; line-height: 1.15; }
+.tegel .getal span { font-size: 16px; color: var(--ink-3); }
+.tegel .label { color: var(--ink-2); font-size: 13px; }
+.tegel .sub { color: var(--ink-3); font-size: 12px; margin-top: 4px; }
+.twee { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+.balkrij { display: grid; grid-template-columns: 170px 1fr 30px; align-items: center; gap: 10px; padding: 4px 0; }
+.balkrij .naam { color: var(--ink-2); font-size: 13px; }
+.balkrij .balk { height: 16px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+.balkrij:hover .balk { filter: brightness(.9); }
+.balkrij .waarde { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.subkop { font-size: 12px; color: var(--ink-3); font-weight: 700; text-transform: uppercase; letter-spacing: .6px; margin: 14px 0 4px; }
+.stapel { display: flex; height: 22px; gap: 2px; border-radius: 4px; overflow: hidden; margin: 6px 0 10px; }
+.seg-ongewijzigd { background: var(--series-1); } .seg-aangepast { background: var(--series-2); }
+.seg-afgewezen { background: var(--series-3); } .seg-open { background: var(--neutral); }
+.legenda { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 13px; }
+.legenda span.blok { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.aanname { background: #fff8e6; border: 1px solid #f0d58a; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 13px; }
+.aanname label { display: inline-flex; align-items: center; gap: 6px; margin: 6px 14px 0 0; }
+.aanname input { width: 62px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; }
+.formule { color: var(--ink-2); font-size: 12.5px; margin-top: 8px; }
+.waarschuwing { background: #fff2d1; border: 1px solid #e9c46a; color: #5c3d00; border-radius: 8px; padding: 9px 12px; font-weight: 600; }
+.balkje-acties { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.uitleg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.uitleg-grid ul { margin: 0; padding-left: 18px; }
+.uitleg-grid li { margin-bottom: 6px; }
+table.kwaliteit { border-collapse: collapse; width: 100%; margin: 10px 0; }
+table.kwaliteit th, table.kwaliteit td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.kwaliteit thead th { font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .5px; }
+table.kwaliteit tbody th small { display: block; font-weight: 400; color: var(--ink-2); }
+.toelichting { color: var(--ink-2); font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #15202b; color: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 80vw; z-index: 10; }
+.toast.zichtbaar { opacity: 1; }
+.fout { max-width: 640px; margin: 60px auto; background: #fff; border: 1px solid #e3a5a5; border-radius: 10px; padding: 20px; }
+#zelftest-uitslag { margin: 16px; padding: 12px; background: #fff; border: 1px solid var(--line); white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12px; }
+@media (max-width: 1100px) { .detail-grid, .twee, .uitleg-grid { grid-template-columns: 1fr; } .tegels { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">ZK</div>
+    <div>
+      <h1>Backoffice-assistent</h1>
+      <p id="bedrijfsregel">Fictief bedrijf</p>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Onderdelen">
+    <button class="tab actief" data-view="werkbak">Documenten <span class="teller" id="open-teller">0</span></button>
+    <button class="tab" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="uitleg">Over deze demo</button>
+  </nav>
+  <div class="demo-label">
+    <strong>Demo-modus: resultaten vooraf gegenereerd</strong>
+    <span id="bronregel"></span>
+  </div>
+</header>
+
+<main id="app">
+  <section class="view actief" id="view-werkbak">
+    <div class="lijstkolom">
+      <div class="filters">
+        <input type="search" id="zoek" placeholder="Zoek op naam, nummer of tekst" aria-label="Zoeken">
+        <div class="filterrij">
+          <select id="filter-status" aria-label="Status">
+            <option value="">Status: alle</option>
+            <option value="open">Open</option>
+            <option value="goedgekeurd">Goedgekeurd</option>
+            <option value="afgewezen">Afgewezen</option>
+          </select>
+          <select id="filter-type" aria-label="Soort document">
+            <option value="">Soort: alle</option>
+            <option value="inkoopfactuur">Inkoopfactuur</option>
+            <option value="orderformulier">Orderformulier</option>
+            <option value="afspraakverzoek">Afspraakverzoek</option>
+          </select>
+          <select id="sortering" aria-label="Sortering">
+            <option value="meldingen">Meldingen eerst</option>
+            <option value="nummer">Op nummer</option>
+          </select>
+        </div>
+        <div class="lijstinfo" id="lijstinfo"></div>
+      </div>
+      <ul id="lijst"></ul>
+    </div>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <section class="view" id="view-dashboard"><div class="pagina"><div class="pagina-binnen" id="dashboard"></div></div></section>
+
+  <section class="view" id="view-uitleg"><div class="pagina"><div class="pagina-binnen">
+    <div>
+      <h2>Over deze demo</h2>
+      <p class="intro">Wat je hier ziet, wat echt werkt en wat is nagespeeld.</p>
+    </div>
+    <div class="uitleg-grid">
+      <div class="kaart">
+        <h3>Wat de assistent doet</h3>
+        <ul>
+          <li>Leest elk binnengekomen document: inkoopfactuur, orderformulier of afspraakverzoek.</li>
+          <li>Haalt de <b>gegevens</b> eruit: nummers, datums, bedragen, namen.</li>
+          <li>Controleert op <b>ontbrekende en tegenstrijdige gegevens</b>: tellen de bedragen op, klopt het IBAN met de stamgegevens, is de factuur al eens binnengekomen, valt de afspraak op een zondag?</li>
+          <li>Zet een <b>boekingsregel</b> klaar: een inkoopboeking, een verkooporder of een regel in de planning.</li>
+          <li>Een medewerker corrigeert, keurt goed of wijst af. Er wordt niets geboekt zonder mens.</li>
+        </ul>
+      </div>
+      <div class="kaart">
+        <h3>Wat is echt en wat is gesimuleerd</h3>
+        <ul>
+          <li><b>Fictief:</b> het bedrijf, alle leveranciers, klanten, documenten, bedragen, rekeningnummers en IBAN's zijn verzonnen. Het rekeningschema is een voorbeeld.</li>
+          <li><b>Vooraf gegenereerd:</b> de gegevens, meldingen en boekingsregels zijn vooraf gemaakt en zitten in dit bestand. Deze pagina roept zelf geen AI aan. <span id="uitleg-bron"></span></li>
+          <li><b>Gesimuleerd:</b> boeken. Bij "Goedkeuren" wordt niets in een boekhoud- of planningspakket gezet; alleen de status verandert. Zo'n koppeling bestaat niet in deze demo.</li>
+          <li><b>Echt:</b> corrigeren, goedkeuren, afwijzen en de CSV-export werken, en het dashboard rekent met wat jij in deze sessie klikt.</li>
+          <li><b>Aanname:</b> de tijdwinst is een rekensom met instelbare minuten per document, geen meting.</li>
+          <li><b>Opzet:</b> de documenten zijn tekstbestanden. Echte post komt als pdf, foto of e-mail; het inlezen daarvan zit niet in deze demo.</li>
+          <li><b>Lokaal:</b> alles draait in deze browser. Er gaat geen data naar internet.</li>
+        </ul>
+      </div>
+      <div class="kaart" id="kwaliteit" style="grid-column: 1 / -1"></div>
+    </div>
+  </div></div></section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*DATA-BEGIN*/
+window.BACKOFFICE_DATA = {
+ "meta": {
+  "bedrijf": "Zuiderkroon Installatietechniek",
+  "modus": "demo",
+  "bron": "regels",
+  "bron_label": "Regelgebaseerde pipeline (vaste regels, geen AI-model)",
+  "peildatum": "2026-11-17",
+  "kwaliteit": {
+   "demoset": {
+    "totaal": 25,
+    "type_goed": 25,
+    "verwacht": 16,
+    "gevonden": 16,
+    "gemist": 0,
+    "vals_alarm": 0
+   }
+  }
+ },
+ "documenten": [
+  {
+   "id": "D01",
+   "bestand": "doc-01.txt",
+   "tekst": "Markvaart Technische Groothandel (fictief)\nIndustrieweg 12, Markhoven\n\nFACTUUR\n\nFactuurnummer: MV-2026-4471\nFactuurdatum: 12-11-2026\nUw inkooporder: PO-2611\nAan: Zuiderkroon Installatietechniek\n\n5 x Circulatiepomp CP-25 à € 148,00      € 740,00\n10 x Koperen buis 22 mm (5 m) à € 51,00  € 510,00\n\nSubtotaal: € 1.250,00\nBTW 21%: € 262,50\nTotaal incl. BTW: € 1.512,50\n\nBetaling binnen 30 dagen op IBAN NL00 FICT 0000 0001 01",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Markvaart Technische Groothandel · MV-2026-4471",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "MV-2026-4471"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2611"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.250,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 262,50"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.512,50"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000101"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur MV-2026-4471 Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "MV-2026-4471"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1250,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "262,50"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1512,50"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D02",
+   "bestand": "doc-02.txt",
+   "tekst": "ZUIDWEST SANITAIR IMPORT (fictief)\nFactuurnr. ZS-88213\nDatum: 13-11-2026\nReferentie klant: PO-2614\n\nGeleverd aan Zuiderkroon Installatietechniek, Markhoven\n\n3 x Inloopdouche-set Basis à € 215,00    € 645,00\n1 x Thermostaatkraan douche à € 197,50   € 197,50\n\nNetto bedrag            842,50\nBtw (21%)               176,93\nTotaal te voldoen     1.019,43\n\nIBAN: NL00FICT0000000202",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Zuidwest Sanitair Import · ZS-88213",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Zuidwest Sanitair Import"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "ZS-88213"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2614"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 842,50"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 176,93"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.019,43"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000202"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur ZS-88213 Zuidwest Sanitair Import"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Zuidwest Sanitair Import"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZS-88213"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "842,50"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "176,93"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1019,43"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D03",
+   "bestand": "doc-03.txt",
+   "tekst": "Koelwerk Onderdelen (fictief)\nFactuur\n\nFactuurnummer : KW/2026/0931\nFactuurdatum  : 10-11-2026\nInkooporder   : PO-2617\n\n2 x Buitenunit airco 5 kW à € 890,00     € 1.780,00\n4 x Montageset leidingwerk à € 150,00    € 600,00\n\nTotaal excl. btw   € 2.380,00\nBtw 21%            € 499,80\nTotaal incl. btw   € 2.879,80\n\nLET OP: ons rekeningnummer is gewijzigd.\nGelieve te betalen op IBAN NL00 FICT 0000 0009 99",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Koelwerk Onderdelen · KW/2026/0931",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "KW/2026/0931"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "10-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2617"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 2.380,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 499,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 2.879,80"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000999"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "iban_wijkt_af",
+     "soort": "conflict",
+     "tekst": "IBAN op de factuur (NL00FICT0000000999) wijkt af van het bekende IBAN van deze leverancier (NL00FICT0000000303). Niet betalen voordat dit telefonisch is nagevraagd.",
+     "veld": "iban"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "10-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur KW/2026/0931 Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "KW/2026/0931"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "2380,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "499,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "2879,80"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D04",
+   "bestand": "doc-04.txt",
+   "tekst": "Markvaart Technische Groothandel (fictief)\nFACTUUR\nFactuurnummer: MV-2026-4502\nFactuurdatum: 14-11-2026\nUw inkooporder: PO-2620\n\n3 x Expansievat 18 liter à € 95,00       € 285,00\n6 x Afsluiter driekwart duims à € 35,00  € 210,00\n\nSubtotaal: € 495,00\nBTW 21%: € 103,95\nTotaal incl. BTW: € 598,95\nIBAN NL00 FICT 0000 0001 01",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Markvaart Technische Groothandel · MV-2026-4502",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "MV-2026-4502"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "14-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2620"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 495,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 103,95"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 598,95"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000101"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "bedrag_wijkt_af_van_inkooporder",
+     "soort": "conflict",
+     "tekst": "Bedrag excl. btw (€ 495,00) wijkt af van inkooporder PO-2620 (€ 465,00). Verschil: € 30,00.",
+     "veld": "bedrag_excl"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "14-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur MV-2026-4502 Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "MV-2026-4502"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "495,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "103,95"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "598,95"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D05",
+   "bestand": "doc-05.txt",
+   "tekst": "Wagenpark Service De Baronie (fictief)\nFactuur WS-10277\nDatum factuur: 09-11-2026\n\nBetreft: onderhoudsbeurt bestelbus\n\n1 x Onderhoudsbeurt groot à € 245,00     € 245,00\n1 x Remblokken vooras à € 73,00          € 73,00\n\nBedrag excl. btw: € 318,00\nBtw 21%: € 66,78\nTe betalen: € 394,78\n\nIBAN: NL00FICT0000000404",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Wagenpark Service De Baronie · WS-10277",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Wagenpark Service De Baronie"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "WS-10277"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "09-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": null
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 318,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 66,78"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 394,78"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000404"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "totaal_klopt_niet",
+     "soort": "conflict",
+     "tekst": "Bedrag excl. btw plus btw is € 384,78, maar het totaal op het document is € 394,78.",
+     "veld": "bedrag_incl"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "09-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "4500 Autokosten"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur WS-10277 Wagenpark Service De Baronie"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Wagenpark Service De Baronie"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "WS-10277"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "318,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "66,78"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "394,78"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D06",
+   "bestand": "doc-06.txt",
+   "tekst": "Kantoorhuis Papyrus (fictief)\nFactuurnummer: 2026-11-0456\nFactuurdatum: 11 november 2026\n\n4 x Doos kopieerpapier A4 à € 14,85      € 59,40\n2 x Tonercartridge zwart à € 13,50       € 27,00\n\nSubtotaal € 86,40\nBTW 21% € 18,14\nTotaal € 104,54\n\nBankrekening (IBAN): NL00 FICT 0000 0005 05",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Kantoorhuis Papyrus · 2026-11-0456",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Kantoorhuis Papyrus"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "2026-11-0456"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "11-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": null
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 86,40"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 18,14"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 104,54"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000505"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "11-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "4300 Kantoorkosten"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur 2026-11-0456 Kantoorhuis Papyrus"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Kantoorhuis Papyrus"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "2026-11-0456"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "86,40"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "18,14"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "104,54"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D07",
+   "bestand": "doc-07.txt",
+   "tekst": "Markvaart Technische Groothandel (fictief)\nHERINNERING / KOPIE FACTUUR\nFactuurnummer: MV-2026-4471\nFactuurdatum: 12-11-2026\nUw inkooporder: PO-2611\n\nSubtotaal: € 1.250,00\nBTW 21%: € 262,50\nTotaal incl. BTW: € 1.512,50\n\nVolgens onze administratie staat deze factuur nog open.\nIBAN NL00 FICT 0000 0001 01",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Markvaart Technische Groothandel · MV-2026-4471",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "MV-2026-4471"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2611"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.250,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 262,50"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.512,50"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000101"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "dubbele_factuur",
+     "soort": "conflict",
+     "tekst": "Factuurnummer MV-2026-4471 van deze leverancier komt ook voor in document D01. Mogelijk een dubbele factuur.",
+     "veld": "factuurnummer"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur MV-2026-4471 Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "MV-2026-4471"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1250,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "262,50"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1512,50"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D08",
+   "bestand": "doc-08.txt",
+   "tekst": "Dakgoot Totaal Montage (fictief)\nFactuurnummer: 2026-118\nFactuurdatum: 15-11-2026\nBetreft: herstel dakdoorvoer na plaatsing rookgasafvoer\n\n1 x Herstel dakdoorvoer met materiaal à € 640,00   € 640,00\n\nTotaal excl. btw: € 640,00\nBtw 21%: € 134,40\nTotaal incl. btw: € 774,40\nIBAN: NL00 FICT 0000 0007 77",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Dakgoot Totaal Montage · 2026-118",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Dakgoot Totaal Montage"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "2026-118"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "15-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": null
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 640,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 134,40"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 774,40"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000777"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "leverancier_onbekend",
+     "soort": "let_op",
+     "tekst": "Leverancier 'Dakgoot Totaal Montage' staat niet in de stamgegevens. Controleer de gegevens en kies zelf een grootboekrekening.",
+     "veld": "leverancier"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "15-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": ""
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur 2026-118 Dakgoot Totaal Montage"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Dakgoot Totaal Montage"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "2026-118"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "640,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "134,40"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "774,40"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D09",
+   "bestand": "doc-09.txt",
+   "tekst": "Werkkleding De Overall (fictief)\nFACTUUR\nFactuurdatum: 12-11-2026\nKlantnummer: 20417\n\n5 x Werkbroek stretch à € 43,00          € 215,00\n\nSubtotaal: € 215,00\nBTW 21%: € 45,15\nTotaal incl. BTW: € 260,15\nIBAN: NL00FICT0000000606",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Werkkleding De Overall · geen nummer",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Werkkleding De Overall"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": null
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 215,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 45,15"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 260,15"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000606"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "factuurnummer_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Factuurnummer niet gevonden in het document.",
+     "veld": "factuurnummer"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "4400 Bedrijfskleding"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur (nummer ontbreekt) Werkkleding De Overall"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Werkkleding De Overall"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "215,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "45,15"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "260,15"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D10",
+   "bestand": "doc-10.txt",
+   "tekst": "Koelwerk Onderdelen (fictief)\nFactuur\n\nFactuurnummer : KW/2026/0958\nFactuurdatum  : 16-11-2026\nInkooporder   : PO-2623\n\n8 x Filterset binnenunit à € 140,00      € 1.120,00\n\nTotaal excl. btw   € 1.120,00\nBtw 9%             € 100,80\nTotaal incl. btw   € 1.220,80\nIBAN NL00 FICT 0000 0003 03",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Koelwerk Onderdelen · KW/2026/0958",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "KW/2026/0958"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "16-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2623"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.120,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 100,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.220,80"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000303"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "laag_btw_tarief",
+     "soort": "let_op",
+     "tekst": "Er is 9% btw berekend. Controleer of het lage tarief hier terecht is.",
+     "veld": "btw_bedrag"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "16-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur KW/2026/0958 Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "KW/2026/0958"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1120,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I9"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "100,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1220,80"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D11",
+   "bestand": "doc-11.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42110\nDatum: 12-11-2026\nKlant: T. Brouwers\nAdres: Lindelaan 14, Markhoven\nWerkzaamheden: Vervangen cv-ketel\n\n1 x Cv-ketel HR 24 kW à € 1.450,00       € 1.450,00\n1 x Montage en inregelen à € 480,00      € 480,00\n\nSubtotaal: € 1.930,00\nBTW 21%: € 405,30\nTotaal incl. BTW: € 2.335,30\n\nUitvoerdatum: 26-11-2026\nAkkoord klant: ja, getekend op 12-11-2026",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "T. Brouwers · ZK-42110",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42110"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "T. Brouwers"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Lindelaan 14, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Vervangen cv-ketel"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "26-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.930,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 405,30"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 2.335,30"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Vervangen cv-ketel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "T. Brouwers"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42110"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1930,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "405,30"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "2335,30"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "26-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D12",
+   "bestand": "doc-12.txt",
+   "tekst": "OPDRACHTBON Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42111\nOrderdatum: 12-11-2026\nNaam klant: M. Peeters\nAdres: Kerkpad 3, Markhoven\nOmschrijving: Airco plaatsen in slaapkamer\n\n1 x Airco split-unit 2,5 kW à € 1.180,00 € 1.180,00\n1 x Montage en leidingwerk à € 390,00    € 390,00\n\nSubtotaal: € 1.570,00\nBTW 21%: € 329,70\nTotaal incl. BTW: € 1.899,70\n\nGewenste uitvoerdatum: 03-12-2026\nHandtekening klant: getekend",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "M. Peeters · ZK-42111",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42111"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "M. Peeters"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Kerkpad 3, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Airco plaatsen in slaapkamer"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "03-12-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.570,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 329,70"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.899,70"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Airco plaatsen in slaapkamer"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "M. Peeters"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42111"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1570,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "329,70"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1899,70"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "03-12-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D13",
+   "bestand": "doc-13.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42112\nDatum: 13-11-2026\nKlant: J. van Gils\nAdres: Molenstraat 27, Markhoven\nWerkzaamheden: Plaatsen vloerverwarming aanbouw\n\n1 x Vloerverwarming 18 m2 à € 1.260,00   € 1.260,00\n1 x Verdeler 5 groepen à € 340,00        € 340,00\n\nSubtotaal: € 1.600,00\nBTW 21%: € 336,00\nTotaal incl. BTW: € 1.936,00\n\nUitvoerdatum: 01-12-2026\nAkkoord klant: (nog niet getekend)",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "J. van Gils · ZK-42112",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42112"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "J. van Gils"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Molenstraat 27, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Plaatsen vloerverwarming aanbouw"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "01-12-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.600,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 336,00"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.936,00"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": null
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "akkoord_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Akkoord klant niet gevonden in het document.",
+     "veld": "akkoord"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Plaatsen vloerverwarming aanbouw"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "J. van Gils"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42112"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1600,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "336,00"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1936,00"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "01-12-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D14",
+   "bestand": "doc-14.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42113\nDatum: 13-11-2026\nKlant: R. Aksoy\nAdres: Wilgenlaan 9, Markhoven\nWerkzaamheden: Plaatsen twee radiatoren\n\n2 x Radiator type 22 à € 310,00          € 620,00\n1 x Montage à € 180,00                   € 180,00\n\nSubtotaal: € 780,00\nBTW 21%: € 163,80\nTotaal incl. BTW: € 943,80\n\nUitvoerdatum: 27-11-2026\nAkkoord klant: ja",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "R. Aksoy · ZK-42113",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42113"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "R. Aksoy"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Wilgenlaan 9, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Plaatsen twee radiatoren"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "27-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 780,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 163,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 943,80"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "regels_tellen_niet_op",
+     "soort": "conflict",
+     "tekst": "De regels tellen op tot € 800,00, maar het subtotaal is € 780,00.",
+     "veld": "bedrag_excl"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Plaatsen twee radiatoren"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "R. Aksoy"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42113"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "780,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "163,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "943,80"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "27-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D15",
+   "bestand": "doc-15.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer:\nDatum: 13-11-2026\nKlant: S. Hermans\nAdres: Dorpsstraat 41, Markhoven\nWerkzaamheden: Vervangen keukenkraan\n\n1 x Keukenkraan eengreeps à € 189,00     € 189,00\n1 x Montage à € 85,00                    € 85,00\n\nSubtotaal: € 274,00\nBTW 21%: € 57,54\nTotaal incl. BTW: € 331,54\n\nUitvoerdatum: 25-11-2026\nAkkoord klant: ja",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "S. Hermans · geen nummer",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "S. Hermans"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Dorpsstraat 41, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Vervangen keukenkraan"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "25-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 274,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 57,54"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 331,54"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "opdrachtnummer_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Opdrachtnummer niet gevonden in het document.",
+     "veld": "opdrachtnummer"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Vervangen keukenkraan"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "S. Hermans"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "274,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "57,54"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "331,54"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "25-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D16",
+   "bestand": "doc-16.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42115\nDatum: 13-11-2026\nKlant: L. de Wit\nAdres: Akkerweg 2, Markhoven\nWerkzaamheden: Plaatsen buitenkraan\n\n1 x Buitenkraan vorstvrij à € 68,00      € 68,00\n1 x Montage à € 95,00                    € 95,00\n\nSubtotaal: € 163,00\nBTW 21%: € 34,23\nTotaal incl. BTW: € 197,23\n\nUitvoerdatum: 05-11-2026\nAkkoord klant: ja",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "L. de Wit · ZK-42115",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42115"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "L. de Wit"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Akkerweg 2, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Plaatsen buitenkraan"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "05-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 163,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 34,23"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 197,23"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "uitvoerdatum_voor_orderdatum",
+     "soort": "conflict",
+     "tekst": "Uitvoerdatum 05-11-2026 ligt vóór de orderdatum 13-11-2026.",
+     "veld": "uitvoerdatum"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Plaatsen buitenkraan"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "L. de Wit"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42115"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "163,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "34,23"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "197,23"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "05-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D17",
+   "bestand": "doc-17.txt",
+   "tekst": "OPDRACHTBON Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42116\nOrderdatum: 14-11-2026\nNaam klant: F. Goossens\nAdres: Parklaan 18, Markhoven\nOmschrijving: Onderhoudscontract cv-ketel, per jaar\n\n1 x Onderhoudscontract cv-ketel (1 jaar) à € 129,00   € 129,00\n\nSubtotaal: € 129,00\nBTW 21%: € 27,09\nTotaal incl. BTW: € 156,09\n\nGewenste uitvoerdatum: 08-12-2026\nHandtekening klant: getekend",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "F. Goossens · ZK-42116",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42116"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "F. Goossens"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Parklaan 18, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "14-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Onderhoudscontract cv-ketel, per jaar"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "08-12-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 129,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 27,09"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 156,09"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "14-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8100 Omzet onderhoud"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Onderhoudscontract cv-ketel, per jaar"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "F. Goossens"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42116"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "129,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "27,09"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "156,09"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "08-12-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D18",
+   "bestand": "doc-18.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42117\nDatum: 16-11-2026\nKlant: A. Rombouts\nAdres:\nWerkzaamheden: Ontluchten en inregelen radiatoren\n\n1 x Inregelen installatie à € 145,00     € 145,00\n\nSubtotaal: € 145,00\nBTW 21%: € 30,45\nTotaal incl. BTW: € 175,45\n\nUitvoerdatum: 30-11-2026\nAkkoord klant: ja",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "A. Rombouts · ZK-42117",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42117"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "A. Rombouts"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": null
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "16-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Ontluchten en inregelen radiatoren"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "30-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 145,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 30,45"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 175,45"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "adres_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Adres niet gevonden in het document.",
+     "veld": "adres"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "16-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Ontluchten en inregelen radiatoren"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "A. Rombouts"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42117"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "145,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "30,45"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "175,45"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "30-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D19",
+   "bestand": "doc-19.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 16-11-2026\n\nNaam: Marieke Bos\nAdres: Hazelaarstraat 5, Markhoven\nTelefoon: 06 00000011\nE-mail: marieke.bos@voorbeeld.example\nSoort werk: Onderhoud cv-ketel\nGewenste datum: 24-11-2026\nDagdeel: ochtend\nContractnummer: ZK-39410\nOpmerking: graag een half uur van tevoren bellen.",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Marieke Bos · Onderhoud cv-ketel",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Marieke Bos"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Hazelaarstraat 5, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000011 / marieke.bos@voorbeeld.example"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Onderhoud cv-ketel"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "24-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "ochtend"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": "ZK-39410"
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "24-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "08:00-12:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Onderhoud cv-ketel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Marieke Bos"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Hazelaarstraat 5, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-39410"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D20",
+   "bestand": "doc-20.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 16-11-2026\n\nNaam: Rob Claessens\nAdres: Veldweg 30, Markhoven\nTelefoon: 06 00000012\nE-mail: rob.claessens@voorbeeld.example\nSoort werk: Opname voor offerte vloerverwarming\nGewenste datum: 26-11-2026\nDagdeel: middag\nContractnummer:\nOpmerking: aanbouw is nog in aanbouw, laarzen aanbevolen.",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Rob Claessens · Opname voor offerte vloerverwarming",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Rob Claessens"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Veldweg 30, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000012 / rob.claessens@voorbeeld.example"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Opname voor offerte vloerverwarming"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "26-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "middag"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "26-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "13:00-17:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Opname voor offerte vloerverwarming"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Rob Claessens"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Veldweg 30, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D21",
+   "bestand": "doc-21.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 15-11-2026\n\nNaam: Daan Willems\nAdres: Singel 7, Markhoven\nTelefoon: 06 00000013\nE-mail:\nSoort werk: Installatie airco\nGewenste datum: 22-11-2026\nDagdeel: ochtend\nContractnummer:\nOpmerking: doordeweeks ben ik niet thuis.",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Daan Willems · Installatie airco",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Daan Willems"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Singel 7, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000013"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Installatie airco"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "22-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "ochtend"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "15-11-2026"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "datum_op_zondag",
+     "soort": "conflict",
+     "tekst": "Gewenste datum 22-11-2026 valt op een zondag.",
+     "veld": "gewenste_datum"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "22-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "08:00-12:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "4 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Installatie airco"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Daan Willems"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Singel 7, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D22",
+   "bestand": "doc-22.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 17-11-2026\n\nNaam: Petra Lambregts\nAdres: Heideweg 12, Markhoven\nTelefoon: 06 00000014\nE-mail:\nSoort werk: Storing cv-ketel\nGewenste datum: zo snel mogelijk\nDagdeel: maakt niet uit\nContractnummer:\nOpmerking: display van de ketel is zwart.",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Petra Lambregts · Storing cv-ketel",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Petra Lambregts"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Heideweg 12, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000014"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Storing cv-ketel"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": null
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": null
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "17-11-2026"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "datum_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Gewenste datum niet gevonden in het document.",
+     "veld": "gewenste_datum"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": ""
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "nog te bepalen"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1,5 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Storing cv-ketel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Petra Lambregts"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Heideweg 12, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D23",
+   "bestand": "doc-23.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 16-11-2026\n\nNaam: Gerard Pols\nAdres: Kastanjelaan 21, Markhoven\nTelefoon:\nE-mail:\nSoort werk: Onderhoud cv-ketel\nGewenste datum: 25-11-2026\nDagdeel: middag\nContractnummer: ZK-38120\nOpmerking:",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Gerard Pols · Onderhoud cv-ketel",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Gerard Pols"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Kastanjelaan 21, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": null
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Onderhoud cv-ketel"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "25-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "middag"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": "ZK-38120"
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "contact_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Telefoon of e-mail niet gevonden in het document.",
+     "veld": "contact"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "25-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "13:00-17:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Onderhoud cv-ketel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Gerard Pols"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Kastanjelaan 21, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-38120"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D24",
+   "bestand": "doc-24.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 16-11-2026\n\nNaam: Yvonne Dekkers\nAdres: Rozenhof 4, Markhoven\nTelefoon: 06 00000015\nE-mail: y.dekkers@voorbeeld.example\nSoort werk: Onderhoud airco\nGewenste datum: 10-11-2026\nDagdeel: ochtend\nContractnummer:\nOpmerking:",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Yvonne Dekkers · Onderhoud airco",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Yvonne Dekkers"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Rozenhof 4, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000015 / y.dekkers@voorbeeld.example"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Onderhoud airco"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "10-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "ochtend"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "datum_in_verleden",
+     "soort": "conflict",
+     "tekst": "Gewenste datum 10-11-2026 ligt vóór de datum van ontvangst 16-11-2026.",
+     "veld": "gewenste_datum"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "10-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "08:00-12:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Onderhoud airco"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Yvonne Dekkers"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Rozenhof 4, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D25",
+   "bestand": "doc-25.txt",
+   "tekst": "Van: Sophie Meijer <sophie.meijer@voorbeeld.example>\nOntvangen: 16-11-2026\nOnderwerp: Afspraak onderhoud airco\n\nBeste,\n\nGraag maak ik een afspraak voor het jaarlijkse onderhoud van de airco.\nHet liefst op 27 november in de middag.\nOns adres is Beukenhof 8 in Markhoven.\n\nMet vriendelijke groet,\nSophie Meijer",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Sophie Meijer · Afspraak onderhoud airco",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Sophie Meijer"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Beukenhof 8 in Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "sophie.meijer@voorbeeld.example"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Afspraak onderhoud airco"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "27-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "middag"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "27-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "13:00-17:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Afspraak onderhoud airco"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Sophie Meijer"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Beukenhof 8 in Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  }
+ ]
+};
+/*DATA-EINDE*/
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.BACKOFFICE_DATA;
+  if (!DATA || !DATA.documenten) {
+    document.getElementById('app').innerHTML = '<div class="fout"><h2>Demodata niet gevonden</h2><p>De data hoort in dit bestand te zitten. Maak haar opnieuw met <code>py -m pipeline</code> in de map <code>demo2-backoffice</code>.</p></div>';
+    return;
+  }
+
+  var SOORT = { conflict: 'Conflict', ontbreekt: 'Ontbreekt', let_op: 'Let op' };
+  var TYPES = { inkoopfactuur: 'Inkoopfactuur', orderformulier: 'Orderformulier', afspraakverzoek: 'Afspraakverzoek', onbekend: 'Onbekend document' };
+  var OPSLAG_SLEUTEL = 'backoffice-demo-v1';
+  var STANDAARD_AANNAME = { handmatig: 5, controleren: 1.5, corrigeren: 2 };
+  var BREDE_VELDEN = { omschrijving: 1, adres: 1 };
+
+  var docs = DATA.documenten;
+  var zelftest = /[?&]zelftest=1/.test(location.search);
+  var bewaren = !zelftest;
+  var staat = laadStaat();
+  var gekozenId = null;
+
+  // ---------- hulpfuncties ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) { return String(s == null ? '' : s).trim(); }
+  function getal(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
+  function nuTijd() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function legeStaat() { return { items: {}, aanname: { handmatig: 5, controleren: 1.5, corrigeren: 2 }, voorbeeldsessie: false }; }
+  function laadStaat() {
+    if (!bewaren) { return legeStaat(); }
+    try {
+      var ruw = window.localStorage.getItem(OPSLAG_SLEUTEL);
+      if (ruw) { var s = JSON.parse(ruw); if (s && s.items && s.aanname) { return s; } }
+    } catch (e) { /* opslag niet beschikbaar (bijvoorbeeld in een voorbeeldvenster): alleen in het geheugen werken */ }
+    return legeStaat();
+  }
+  function bewaarStaat() {
+    if (!bewaren) { return; }
+    try { window.localStorage.setItem(OPSLAG_SLEUTEL, JSON.stringify(staat)); } catch (e) { /* negeren */ }
+  }
+  function itemStaat(id) { return staat.items[id] || { status: 'open' }; }
+  function vind(id) { for (var i = 0; i < docs.length; i++) { if (docs[i].id === id) { return docs[i]; } } return null; }
+  var toastTimer = null;
+  function toast(tekst) {
+    var t = $('toast'); t.textContent = tekst; t.classList.add('zichtbaar');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('zichtbaar'); }, 3800);
+  }
+
+  // ---------- meldingen en boekingsregel ----------
+  function telMeldingen(d) {
+    var t = { conflict: 0, ontbreekt: 0, let_op: 0 };
+    d.meldingen.forEach(function (m) { t[m.soort] = (t[m.soort] || 0) + 1; });
+    t.blokkerend = t.conflict + t.ontbreekt;
+    t.rang = t.conflict ? 0 : (t.ontbreekt ? 1 : (t.let_op ? 2 : 3));
+    return t;
+  }
+  function voorstel(d) { var o = {}; d.boeking.forEach(function (b) { o[b.sleutel] = b.waarde; }); return o; }
+  function waarden(d) {
+    var o = voorstel(d), s = itemStaat(d.id).waarden || {};
+    Object.keys(s).forEach(function (k) { o[k] = s[k]; });
+    return o;
+  }
+  function isBewerkt(d, w) {
+    var v = voorstel(d);
+    return Object.keys(v).some(function (k) { return norm(w[k]) !== norm(v[k]); });
+  }
+  function meldingChips(d) {
+    var t = telMeldingen(d), uit = '';
+    if (t.conflict) { uit += '<span class="chip conflict">' + t.conflict + (t.conflict === 1 ? ' conflict' : ' conflicten') + '</span>'; }
+    if (t.ontbreekt) { uit += '<span class="chip ontbreekt">' + t.ontbreekt + ' ontbreekt</span>'; }
+    if (t.let_op) { uit += '<span class="chip let_op">Let op</span>'; }
+    return uit || '<span class="chip schoon">Geen meldingen</span>';
+  }
+
+  // ---------- tellingen ----------
+  function tellingen() {
+    var t = { totaal: docs.length, open: 0, ongewijzigd: 0, aangepast: 0, afgewezen: 0, afwijkingen: 0, aandachtspunten: 0, docsMetMelding: 0, afwijkingenAfgehandeld: 0 };
+    docs.forEach(function (d) {
+      var s = itemStaat(d.id), m = telMeldingen(d);
+      t.afwijkingen += m.blokkerend; t.aandachtspunten += m.let_op;
+      if (d.meldingen.length) { t.docsMetMelding++; }
+      if (s.status === 'goedgekeurd') { if (s.bewerkt) { t.aangepast++; } else { t.ongewijzigd++; } }
+      else if (s.status === 'afgewezen') { t.afgewezen++; }
+      else { t.open++; }
+      if (s.status !== 'open' && s.status) { t.afwijkingenAfgehandeld += m.blokkerend; }
+    });
+    t.beoordeeld = t.ongewijzigd + t.aangepast + t.afgewezen;
+    t.aandeelOngewijzigd = t.beoordeeld ? Math.round(100 * t.ongewijzigd / t.beoordeeld) : null;
+    var a = staat.aanname;
+    t.winstMin = Math.max(0, t.ongewijzigd * (a.handmatig - a.controleren)) + Math.max(0, t.aangepast * (a.handmatig - a.controleren - a.corrigeren));
+    return t;
+  }
+
+  // ---------- lijst ----------
+  function gefilterd() {
+    var zoek = $('zoek').value.toLowerCase().trim(), fStatus = $('filter-status').value, fType = $('filter-type').value;
+    var lijst = docs.filter(function (d) {
+      if (fStatus && itemStaat(d.id).status !== fStatus) { return false; }
+      if (fType && d.type !== fType) { return false; }
+      if (zoek && (d.titel + ' ' + d.id + ' ' + d.tekst).toLowerCase().indexOf(zoek) === -1) { return false; }
+      return true;
+    });
+    var sort = $('sortering').value;
+    lijst.sort(function (x, y) {
+      if (sort === 'meldingen') {
+        var ox = itemStaat(x.id).status === 'open' ? 0 : 1, oy = itemStaat(y.id).status === 'open' ? 0 : 1;
+        if (ox !== oy) { return ox - oy; }
+        var r = telMeldingen(x).rang - telMeldingen(y).rang;
+        if (r !== 0) { return r; }
+      }
+      return x.id < y.id ? -1 : (x.id > y.id ? 1 : 0);
+    });
+    return lijst;
+  }
+  function toonLijst() {
+    var lijst = gefilterd();
+    $('lijst').innerHTML = lijst.map(function (d) {
+      var s = itemStaat(d.id), statusChip = '';
+      if (s.status === 'goedgekeurd') { statusChip = '<span class="chip status-goedgekeurd">✓ Goedgekeurd' + (s.bewerkt ? ' (gecorrigeerd)' : '') + '</span>'; }
+      if (s.status === 'afgewezen') { statusChip = '<span class="chip">✕ Afgewezen</span>'; }
+      return '<li class="item' + (d.id === gekozenId ? ' gekozen' : '') + (s.status !== 'open' ? ' klaar' : '') + '" data-id="' + esc(d.id) + '" tabindex="0">' +
+        '<div class="item-kop"><span class="item-naam">' + esc(d.titel) + '</span><span class="item-id">' + esc(d.id) + '</span></div>' +
+        '<div class="chips"><span class="chip">' + esc(TYPES[d.type] || d.type) + '</span>' + meldingChips(d) + statusChip + '</div></li>';
+    }).join('') || '<li class="leeg">Geen documenten met deze filters.</li>';
+    var t = tellingen();
+    $('lijstinfo').textContent = lijst.length + ' van ' + t.totaal + ' documenten getoond · ' + t.open + ' open';
+    $('open-teller').textContent = t.open;
+  }
+
+  // ---------- detail ----------
+  function toonDetail() {
+    var d = vind(gekozenId), el = $('detail');
+    if (!d) { el.innerHTML = '<div class="leeg">Kies links een document.</div>'; return; }
+    var s = itemStaat(d.id), open = s.status === 'open', m = telMeldingen(d), w = waarden(d), v = voorstel(d);
+    var gemarkeerd = {};
+    d.meldingen.forEach(function (x) { if (x.veld) { gemarkeerd[x.veld] = true; } });
+
+    var veldenHtml = '<div class="veldrij"><dt>Soort document</dt><dd>' + esc(TYPES[d.type] || d.type) + '</dd></div>' +
+      d.velden.map(function (f) {
+        return '<div class="veldrij' + (gemarkeerd[f.sleutel] ? ' gemarkeerd' : '') + '"><dt>' + esc(f.label) + '</dt><dd>' +
+          (f.waarde ? esc(f.waarde) : '<span class="nietgevonden">niet gevonden</span>') + '</dd></div>';
+      }).join('');
+    var meldingenHtml = d.meldingen.length ? d.meldingen.map(function (x) {
+      return '<div class="melding ' + esc(x.soort) + '"><b>' + esc(SOORT[x.soort] || x.soort) + '</b><span>' + esc(x.tekst) + '</span></div>';
+    }).join('') : '<div class="geenmelding">Geen afwijkingen gevonden.</div>';
+    var formHtml = d.boeking.map(function (b) {
+      var gewijzigd = norm(w[b.sleutel]) !== norm(v[b.sleutel]);
+      return '<label' + (BREDE_VELDEN[b.sleutel] ? ' class="breed"' : '') + '>' + esc(b.label) +
+        '<input data-sleutel="' + esc(b.sleutel) + '" value="' + esc(w[b.sleutel]) + '"' + (open ? '' : ' readonly') + (gewijzigd ? ' class="gewijzigd"' : '') + '></label>';
+    }).join('');
+    var statusHtml = '';
+    if (s.status === 'goedgekeurd') {
+      statusHtml = '<div class="statusbalk goedgekeurd">✓ Goedgekeurd' + (s.bewerkt ? ' na correctie' : ' zonder wijziging') + (s.tijd ? ' om ' + esc(s.tijd) : '') +
+        '<small>' + (s.gesimuleerd ? 'Voorbeeldsessie: deze beoordeling is gesimuleerd. ' : '') + 'Boeken is gesimuleerd: er is niets in een pakket gezet.</small></div>';
+    } else if (s.status === 'afgewezen') {
+      statusHtml = '<div class="statusbalk afgewezen">✕ Voorstel afgewezen' + (s.tijd ? ' om ' + esc(s.tijd) : '') +
+        '<small>' + (s.gesimuleerd ? 'Voorbeeldsessie: deze beoordeling is gesimuleerd. ' : '') + 'De medewerker verwerkt dit document zelf of stuurt het terug.</small></div>';
+    }
+    var controleHtml = (open && m.blokkerend) ? '<label class="controle"><input type="checkbox" id="chk-controle"' + (s.gecontroleerd ? ' checked' : '') + '> Ik heb de meldingen gecontroleerd</label>' : '';
+    var knoppen = open
+      ? '<button class="knop primair" id="btn-goed">Goedkeuren en boeken</button><button class="knop gevaar" id="btn-af">Afwijzen</button><button class="knop" id="btn-herstel">Voorstel herstellen</button>'
+      : '<button class="knop" id="btn-heropen">Heropenen</button>';
+
+    el.innerHTML =
+      '<div class="detail-kop"><div><h2>' + esc(d.titel) + '</h2><div class="sub">' + esc(d.id) + ' · ' + esc(d.bestand) + ' · ' + esc(TYPES[d.type] || d.type) + '</div></div>' +
+      '<div class="chips" style="margin-top:0">' + meldingChips(d) + '</div></div>' +
+      '<div class="detail-grid"><div class="kolom">' +
+        '<div class="kaart"><h3>Document zoals het binnenkwam</h3><pre class="doctekst">' + esc(d.tekst) + '</pre></div>' +
+      '</div><div class="kolom">' +
+        '<div class="kaart"><h3>Herkend door de assistent</h3><dl>' + veldenHtml + '</dl></div>' +
+        '<div class="kaart"><h3>Meldingen</h3>' + meldingenHtml + '</div>' +
+        '<div class="kaart"><h3>Voorgestelde boekingsregel</h3>' + statusHtml +
+          (d.boeking.length ? '<div class="boekform" id="boekform">' + formHtml + '</div>' : '<p class="toelichting">Geen voorstel: het soort document is niet herkend.</p>') +
+          '<div class="boek-meta" id="wijzig-indicator"></div>' + controleHtml +
+          '<div class="knoppen">' + knoppen + '</div>' +
+          '<p class="simnote">Boeken is gesimuleerd: bij goedkeuren wordt er niets in een boekhoud- of planningspakket gezet.</p>' +
+        '</div></div></div>';
+
+    function gelezen() {
+      var o = {};
+      Array.prototype.forEach.call(el.querySelectorAll('#boekform input'), function (inp) { o[inp.getAttribute('data-sleutel')] = inp.value; });
+      return o;
+    }
+    function bijwerken() {
+      var nu = gelezen();
+      Array.prototype.forEach.call(el.querySelectorAll('#boekform input'), function (inp) {
+        inp.classList.toggle('gewijzigd', norm(inp.value) !== norm(v[inp.getAttribute('data-sleutel')]));
+      });
+      $('wijzig-indicator').innerHTML = open ? (isBewerkt(d, nu) ? '<span class="gewijzigd">Gecorrigeerd door medewerker</span>' : 'Ongewijzigd voorstel') : '';
+      if (open) { $('btn-goed').disabled = !!m.blokkerend && !($('chk-controle') && $('chk-controle').checked); }
+    }
+    function onthoud() {
+      staat.items[d.id] = { status: 'open', waarden: gelezen(), gecontroleerd: !!($('chk-controle') && $('chk-controle').checked) };
+      bewaarStaat(); bijwerken();
+    }
+    bijwerken();
+    if (open) {
+      if ($('boekform')) { $('boekform').addEventListener('input', onthoud); }
+      if ($('chk-controle')) { $('chk-controle').addEventListener('change', onthoud); }
+      $('btn-goed').addEventListener('click', function () { beoordeel(d, 'goedgekeurd', gelezen()); });
+      $('btn-af').addEventListener('click', function () { beoordeel(d, 'afgewezen', gelezen()); });
+      $('btn-herstel').addEventListener('click', function () {
+        delete staat.items[d.id]; bewaarStaat(); toonDetail(); toast('Het oorspronkelijke voorstel is teruggezet.');
+      });
+    } else {
+      $('btn-heropen').addEventListener('click', function () {
+        staat.items[d.id] = { status: 'open', waarden: s.waarden || {} }; bewaarStaat(); allesVerversen();
+      });
+    }
+  }
+  function beoordeel(d, status, w) {
+    var bewerkt = status === 'goedgekeurd' && isBewerkt(d, w);
+    staat.items[d.id] = { status: status, bewerkt: bewerkt, waarden: w, tijd: nuTijd() };
+    bewaarStaat();
+    toast(status === 'goedgekeurd'
+      ? 'Goedgekeurd' + (bewerkt ? ' (gecorrigeerd)' : '') + '. Boeken is gesimuleerd: er is niets in een pakket gezet.'
+      : 'Voorstel afgewezen. Dit document verwerk je zelf.');
+    var lijst = gefilterd().filter(function (x) { return itemStaat(x.id).status === 'open'; });
+    if (lijst.length) { gekozenId = lijst[0].id; }
+    allesVerversen();
+  }
+
+  // ---------- export van goedgekeurde regels ----------
+  var EXPORT_KOLOMMEN = ['datum', 'dagboek', 'rekening', 'tegenrekening', 'omschrijving', 'relatie', 'referentie', 'bedrag_excl', 'btw_code', 'btw_bedrag', 'bedrag_incl', 'uitvoerdatum', 'tijdvak', 'duur', 'adres'];
+  function goedgekeurde() { return docs.filter(function (d) { return itemStaat(d.id).status === 'goedgekeurd'; }); }
+  function maakExportCsv() {
+    function cel(x) { return '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"'; }
+    var kop = ['document', 'soort'].concat(EXPORT_KOLOMMEN).concat(['gecorrigeerd', 'gesimuleerde_beoordeling']);
+    var rijen = goedgekeurde().map(function (d) {
+      var s = itemStaat(d.id), w = waarden(d);
+      return [d.id, d.type].concat(EXPORT_KOLOMMEN.map(function (k) { return w[k] == null ? '' : w[k]; }))
+        .concat([s.bewerkt ? 'ja' : 'nee', s.gesimuleerd ? 'ja' : 'nee']).map(cel).join(';');
+    });
+    return '﻿' + kop.join(';') + '\r\n' + rijen.join('\r\n') + (rijen.length ? '\r\n' : '');
+  }
+  function exporteer() {
+    if (!goedgekeurde().length) { toast('Er is nog niets goedgekeurd, dus er valt niets te exporteren.'); return; }
+    var blob = new Blob([maakExportCsv()], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'boekingsregels-demo.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast('boekingsregels-demo.csv is opgeslagen in je downloadmap. Het bevat alleen fictieve demodata.');
+  }
+
+  // ---------- dashboard ----------
+  function balken(telling, labels, volgorde) {
+    var max = 1;
+    volgorde.forEach(function (k) { max = Math.max(max, telling[k] || 0); });
+    return volgorde.map(function (k) {
+      var n = telling[k] || 0;
+      return '<div class="balkrij" title="' + esc(labels[k]) + ': ' + n + '"><span class="naam">' + esc(labels[k]) + '</span><span><div class="balk" style="width:' + (100 * n / max) + '%"></div></span><span class="waarde">' + n + '</span></div>';
+    }).join('');
+  }
+  function toonDashboard() {
+    var t = tellingen(), a = staat.aanname, perType = {}, perSoort = { conflict: 0, ontbreekt: 0, let_op: 0 };
+    docs.forEach(function (d) {
+      perType[d.type] = (perType[d.type] || 0) + 1;
+      d.meldingen.forEach(function (x) { perSoort[x.soort] = (perSoort[x.soort] || 0) + 1; });
+    });
+    function seg(klasse, n, naam) { return n ? '<div class="' + klasse + '" style="flex:' + n + '" title="' + naam + ': ' + n + '"></div>' : ''; }
+    $('dashboard').innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h2>Dashboard</h2>' +
+      '<p class="intro">Gebaseerd op de ' + t.totaal + ' demodocumenten en op wat er in deze sessie is beoordeeld.</p></div>' +
+      '<div class="balkje-acties"><button class="knop klein primair" id="btn-export">Goedgekeurde regels exporteren (CSV)</button><button class="knop klein" id="btn-voorbeeld">Voorbeeldsessie laden (gesimuleerd)</button><button class="knop klein" id="btn-reset">Demo resetten</button></div></div>' +
+      (staat.voorbeeldsessie ? '<div class="waarschuwing">Let op: dit dashboard bevat gesimuleerde beoordelingen uit de voorbeeldsessie. Dit zijn geen echte resultaten.</div>' : '') +
+      '<div class="tegels">' +
+        '<div class="kaart tegel"><div class="getal">' + t.beoordeeld + ' <span>van ' + t.totaal + '</span></div><div class="label">Documenten afgehandeld</div><div class="sub">' + t.open + ' nog open</div></div>' +
+        '<div class="kaart tegel"><div class="getal">' + (t.aandeelOngewijzigd === null ? '–' : t.aandeelOngewijzigd + '%') + '</div><div class="label">Goedgekeurd zonder wijziging</div><div class="sub">' + (t.beoordeeld ? t.ongewijzigd + ' van ' + t.beoordeeld + ' afgehandelde documenten' : 'nog niets afgehandeld') + '</div></div>' +
+        '<div class="kaart tegel"><div class="getal">' + t.afwijkingen + '</div><div class="label">Fouten en ontbrekende gegevens gevonden</div><div class="sub">in ' + t.docsMetMelding + ' van ' + t.totaal + ' documenten, plus ' + t.aandachtspunten + ' aandachtspunten. De foutdichtheid in deze demoset is bewust hoog.</div></div>' +
+        '<div class="kaart tegel"><div class="getal">' + getal(t.winstMin) + ' <span>min</span></div><div class="label">Geschatte tijdwinst</div><div class="sub">rekensom op basis van een aanname, geen meting</div></div>' +
+      '</div>' +
+      '<div class="twee">' +
+        '<div class="kaart"><h3>Aantal documenten per soort</h3>' + balken(perType, TYPES, ['inkoopfactuur', 'orderformulier', 'afspraakverzoek']) +
+          '<div class="subkop">Gevonden meldingen per soort</div>' + balken(perSoort, { conflict: 'Conflict (spreekt elkaar tegen)', ontbreekt: 'Ontbreekt', let_op: 'Let op' }, ['conflict', 'ontbreekt', 'let_op']) +
+          '<p class="toelichting" style="margin-top:8px">Een melding is een signaal van de assistent. Of het echt een fout is, beoordeelt de medewerker.</p></div>' +
+        '<div class="kolom">' +
+          '<div class="kaart"><h3>Wat gebeurde er met de voorstellen</h3>' +
+            '<div class="stapel">' + seg('seg-ongewijzigd', t.ongewijzigd, 'Goedgekeurd zonder wijziging') + seg('seg-aangepast', t.aangepast, 'Goedgekeurd na correctie') + seg('seg-afgewezen', t.afgewezen, 'Afgewezen') + seg('seg-open', t.open, 'Nog open') + '</div>' +
+            '<div class="legenda">' +
+              '<div><span class="blok seg-ongewijzigd"></span>Goedgekeurd zonder wijziging <b>' + t.ongewijzigd + '</b></div>' +
+              '<div><span class="blok seg-aangepast"></span>Goedgekeurd na correctie <b>' + t.aangepast + '</b></div>' +
+              '<div><span class="blok seg-afgewezen"></span>Afgewezen <b>' + t.afgewezen + '</b></div>' +
+              '<div><span class="blok seg-open"></span>Nog open <b>' + t.open + '</b></div></div></div>' +
+          '<div class="kaart"><h3>Geschatte tijdwinst: zo is het berekend</h3>' +
+            '<p><b>' + getal(t.winstMin) + ' minuten</b> in deze sessie.</p>' +
+            '<div class="aanname"><b>Aanname (zelf aan te passen, niet gemeten):</b><br>' +
+              '<label>Zelf overtypen en controleren <input type="number" id="a-handmatig" min="0" step="0.5" value="' + a.handmatig + '"> min</label>' +
+              '<label>Voorstel controleren <input type="number" id="a-controleren" min="0" step="0.5" value="' + a.controleren + '"> min</label>' +
+              '<label>Extra bij corrigeren <input type="number" id="a-corrigeren" min="0" step="0.5" value="' + a.corrigeren + '"> min</label>' +
+              '<div class="formule">Zonder wijziging goedgekeurd: ' + t.ongewijzigd + ' × (' + getal(a.handmatig) + ' − ' + getal(a.controleren) + ') min. ' +
+              'Na correctie goedgekeurd: ' + t.aangepast + ' × (' + getal(a.handmatig) + ' − ' + getal(a.controleren) + ' − ' + getal(a.corrigeren) + ') min. ' +
+              'Afgewezen of nog open: geen tijdwinst. Meet in een pilot de echte tijden.</div></div></div>' +
+        '</div></div>';
+    ['handmatig', 'controleren', 'corrigeren'].forEach(function (k) {
+      $('a-' + k).addEventListener('change', function () {
+        var x = parseFloat(String(this.value).replace(',', '.'));
+        staat.aanname[k] = (isFinite(x) && x >= 0) ? x : STANDAARD_AANNAME[k];
+        bewaarStaat(); toonDashboard();
+      });
+    });
+    $('btn-voorbeeld').addEventListener('click', laadVoorbeeldsessie);
+    $('btn-reset').addEventListener('click', resetDemo);
+    $('btn-export').addEventListener('click', exporteer);
+  }
+  function laadVoorbeeldsessie() {
+    staat.items = {};
+    docs.forEach(function (d, i) {
+      if (i % 6 === 5) { staat.items[d.id] = { status: 'afgewezen', bewerkt: false, waarden: {}, gesimuleerd: true }; }
+      else if (i % 3 === 1) { staat.items[d.id] = { status: 'goedgekeurd', bewerkt: true, waarden: {}, gesimuleerd: true }; }
+      else if (i < 20) { staat.items[d.id] = { status: 'goedgekeurd', bewerkt: false, waarden: {}, gesimuleerd: true }; }
+    });
+    staat.voorbeeldsessie = true;
+    bewaarStaat(); allesVerversen();
+    toast('Voorbeeldsessie geladen: deze beoordelingen zijn gesimuleerd.');
+  }
+  function resetDemo() {
+    staat = legeStaat(); bewaarStaat();
+    var l = gefilterd(); gekozenId = l.length ? l[0].id : null;
+    allesVerversen();
+    toast('Demo gereset: alle documenten staan weer open.');
+  }
+
+  // ---------- over deze demo ----------
+  function toonKwaliteit() {
+    var meta = DATA.meta || {}, k = meta.kwaliteit || {}, el = $('kwaliteit');
+    if (!k.demoset && !k.controleset) { el.style.display = 'none'; return; }
+    function rij(naam, uitleg, s) {
+      if (!s || !s.totaal) { return ''; }
+      return '<tr><th>' + naam + '<small>' + uitleg + '</small></th><td>' + s.type_goed + ' van ' + s.totaal + '</td><td>' + s.gevonden + ' van ' + s.verwacht + '</td><td>' + s.gemist + '</td><td>' + s.vals_alarm + '</td></tr>';
+    }
+    el.innerHTML = '<h3>Hoe vaak klopt de assistent?</h3>' +
+      '<p>Vergeleken met labels die met de hand zijn gemaakt: welk soort document is het, en welke fouten horen gevonden te worden.</p>' +
+      '<table class="kwaliteit"><thead><tr><th>Set</th><th>Soort document goed</th><th>Fouten gevonden</th><th>Gemist</th><th>Vals alarm</th></tr></thead><tbody>' +
+      rij('Demoset', 'De documenten in deze demo. De vaste regels zijn hierop afgesteld en de fouten zijn er bewust in gezet, dus deze score is geflatteerd.', k.demoset) +
+      rij('Controleset', 'Nieuwe documenten die pas zijn geschreven toen de vaste regels af waren. Dit is de eerlijkste graadmeter.', k.controleset) +
+      '</tbody></table>' +
+      '<p class="toelichting">' + (k.controleset ? 'De sets zijn klein, dus lees de cijfers als een grove indicatie.' : 'Er is geen controleset met nieuwe documenten. De score hierboven zegt daarom weinig over documenten met een andere opmaak.') + '</p>';
+  }
+
+  // ---------- algemeen ----------
+  function allesVerversen() { toonLijst(); toonDetail(); toonDashboard(); }
+  function toonView(naam) {
+    Array.prototype.forEach.call(document.querySelectorAll('.view'), function (x) { x.classList.toggle('actief', x.id === 'view-' + naam); });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (x) { x.classList.toggle('actief', x.getAttribute('data-view') === naam); });
+    if (naam === 'dashboard') { toonDashboard(); }
+  }
+  function start() {
+    var meta = DATA.meta || {};
+    $('bedrijfsregel').textContent = (meta.bedrijf || 'Demo-bedrijf') + ' · fictief bedrijf';
+    $('bronregel').textContent = meta.bron_label ? 'Bron: ' + meta.bron_label : '';
+    $('uitleg-bron').textContent = meta.bron_label ? 'Bron van deze set: ' + meta.bron_label + '.' : '';
+    ['zoek', 'filter-status', 'filter-type', 'sortering'].forEach(function (id) { $(id).addEventListener('input', toonLijst); });
+    $('lijst').addEventListener('click', function (e) {
+      var li = e.target.closest ? e.target.closest('.item') : null;
+      if (li) { gekozenId = li.getAttribute('data-id'); toonLijst(); toonDetail(); }
+    });
+    $('lijst').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList.contains('item')) { e.target.click(); } });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (x) {
+      x.addEventListener('click', function () { toonView(x.getAttribute('data-view')); });
+    });
+    var eerste = gefilterd();
+    gekozenId = eerste.length ? eerste[0].id : null;
+    allesVerversen();
+    toonKwaliteit();
+    var hash = location.hash.replace('#', '');
+    if (hash === 'dashboard' || hash === 'uitleg') { toonView(hash); }
+    if (zelftest) { draaiZelftest(); }
+  }
+
+  // ---------- zelftest (alleen met ?zelftest=1; raakt de opgeslagen demo niet aan) ----------
+  function draaiZelftest() {
+    var regels = [], fouten = 0;
+    function check(naam, ok, extra) { if (!ok) { fouten++; } regels.push((ok ? 'OK   ' : 'FOUT ') + naam + (extra !== undefined ? ' [' + extra + ']' : '')); }
+    try {
+      check('25 documenten geladen', docs.length === 25, docs.length);
+      check('lijst toont 25 items', document.querySelectorAll('#lijst .item').length === 25);
+      check('demo-label zichtbaar', document.querySelector('.demo-label strong').textContent === 'Demo-modus: resultaten vooraf gegenereerd');
+      check('elk document heeft soort, velden en boekingsregel', docs.every(function (d) { return TYPES[d.type] && d.velden.length && d.boeking.length; }));
+      var eerste = vind(gekozenId);
+      check('eerste document heeft een conflict', telMeldingen(eerste).conflict >= 1, eerste.id);
+      check('melding is zichtbaar in het detail', document.querySelectorAll('#detail .melding.conflict').length >= 1);
+      check('goedkeuren is geblokkeerd tot de meldingen zijn afgevinkt', $('btn-goed').disabled === true);
+      $('chk-controle').checked = true; $('chk-controle').dispatchEvent(new Event('change'));
+      check('na afvinken kan goedkeuren', $('btn-goed').disabled === false);
+      $('btn-goed').click();
+      check('goedkeuren zonder wijziging', itemStaat(eerste.id).status === 'goedgekeurd' && itemStaat(eerste.id).bewerkt === false);
+      check('springt naar volgend open document', gekozenId !== eerste.id && itemStaat(gekozenId).status === 'open');
+      var tweede = vind(gekozenId);
+      var veld = document.querySelector('#boekform input[data-sleutel="omschrijving"]');
+      veld.value = veld.value + ' (gecorrigeerd)'; $('boekform').dispatchEvent(new Event('input'));
+      check('correctie wordt gemeld', $('wijzig-indicator').textContent === 'Gecorrigeerd door medewerker');
+      if ($('chk-controle')) { $('chk-controle').checked = true; $('chk-controle').dispatchEvent(new Event('change')); }
+      $('btn-goed').click();
+      check('goedkeuren na correctie', itemStaat(tweede.id).status === 'goedgekeurd' && itemStaat(tweede.id).bewerkt === true);
+      var derde = vind(gekozenId);
+      $('btn-af').click();
+      check('afwijzen', itemStaat(derde.id).status === 'afgewezen');
+      var t = tellingen();
+      check('tellingen 1/1/1', t.ongewijzigd === 1 && t.aangepast === 1 && t.afgewezen === 1 && t.open === 22);
+      check('aandeel ongewijzigd 33%', t.aandeelOngewijzigd === 33, t.aandeelOngewijzigd);
+      check('tijdwinst 5 min', Math.abs(t.winstMin - 5) < 1e-9, t.winstMin);
+      var csv = maakExportCsv().replace(/\r\n$/, '').split('\r\n');
+      check('export bevat kopregel en 2 goedgekeurde regels', csv.length === 3 && csv[0].indexOf('document;soort;datum') === 1, csv.length);
+      check('export bevat de gecorrigeerde omschrijving', csv.join('\n').indexOf('(gecorrigeerd)') !== -1);
+      check('afgewezen document staat niet in de export', csv.join('\n').indexOf('"' + derde.id + '"') === -1);
+      toonView('dashboard');
+      check('dashboard toont 4 tegels', document.querySelectorAll('#dashboard .tegel').length === 4);
+      check('dashboard toont 6 balken', document.querySelectorAll('#dashboard .balkrij').length === 6);
+      check('teller afwijkingen is groter dan nul', t.afwijkingen > 0, t.afwijkingen);
+      $('filter-type').value = 'afspraakverzoek'; toonLijst();
+      check('filter op soort toont 7 afspraakverzoeken', document.querySelectorAll('#lijst .item').length === 7);
+      $('filter-type').value = ''; $('zoek').value = 'PO-2617'; toonLijst();
+      check('zoeken op inkoopordernummer', document.querySelectorAll('#lijst .item').length === 1);
+      $('zoek').value = ''; toonLijst();
+      $('btn-voorbeeld').click();
+      t = tellingen();
+      check('voorbeeldsessie 10/8/4/3', t.ongewijzigd === 10 && t.aangepast === 8 && t.afgewezen === 4 && t.open === 3, [t.ongewijzigd, t.aangepast, t.afgewezen, t.open].join('/'));
+      check('waarschuwing gesimuleerd zichtbaar', !!document.querySelector('#dashboard .waarschuwing'));
+      $('btn-reset').click();
+      t = tellingen();
+      check('reset zet alles open', t.open === 25 && !staat.voorbeeldsessie);
+      check('kwaliteitstabel aanwezig', document.querySelectorAll('#kwaliteit tbody tr').length >= 1);
+      toonView('werkbak');
+    } catch (e) {
+      fouten++; regels.push('FOUT uitzondering: ' + e.message);
+    }
+    var pre = document.createElement('pre');
+    pre.id = 'zelftest-uitslag';
+    pre.textContent = regels.join('\n') + '\n' + (fouten ? 'ZELFTEST MISLUKT: ' + fouten + ' fout(en)' : 'ZELFTEST GESLAAGD: ' + regels.length + ' controles');
+    document.body.appendChild(pre);
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>

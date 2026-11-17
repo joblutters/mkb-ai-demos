@@ -1,0 +1,2873 @@
+{
+ "meta": {
+  "bedrijf": "Zuiderkroon Installatietechniek",
+  "modus": "demo",
+  "bron": "regels",
+  "bron_label": "Regelgebaseerde pipeline (vaste regels, geen AI-model)",
+  "peildatum": "2026-11-17",
+  "kwaliteit": {
+   "demoset": {
+    "totaal": 25,
+    "type_goed": 25,
+    "verwacht": 16,
+    "gevonden": 16,
+    "gemist": 0,
+    "vals_alarm": 0
+   }
+  }
+ },
+ "documenten": [
+  {
+   "id": "D01",
+   "bestand": "doc-01.txt",
+   "tekst": "Markvaart Technische Groothandel (fictief)\nIndustrieweg 12, Markhoven\n\nFACTUUR\n\nFactuurnummer: MV-2026-4471\nFactuurdatum: 12-11-2026\nUw inkooporder: PO-2611\nAan: Zuiderkroon Installatietechniek\n\n5 x Circulatiepomp CP-25 à € 148,00      € 740,00\n10 x Koperen buis 22 mm (5 m) à € 51,00  € 510,00\n\nSubtotaal: € 1.250,00\nBTW 21%: € 262,50\nTotaal incl. BTW: € 1.512,50\n\nBetaling binnen 30 dagen op IBAN NL00 FICT 0000 0001 01",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Markvaart Technische Groothandel · MV-2026-4471",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "MV-2026-4471"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2611"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.250,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 262,50"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.512,50"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000101"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur MV-2026-4471 Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "MV-2026-4471"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1250,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "262,50"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1512,50"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D02",
+   "bestand": "doc-02.txt",
+   "tekst": "ZUIDWEST SANITAIR IMPORT (fictief)\nFactuurnr. ZS-88213\nDatum: 13-11-2026\nReferentie klant: PO-2614\n\nGeleverd aan Zuiderkroon Installatietechniek, Markhoven\n\n3 x Inloopdouche-set Basis à € 215,00    € 645,00\n1 x Thermostaatkraan douche à € 197,50   € 197,50\n\nNetto bedrag            842,50\nBtw (21%)               176,93\nTotaal te voldoen     1.019,43\n\nIBAN: NL00FICT0000000202",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Zuidwest Sanitair Import · ZS-88213",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Zuidwest Sanitair Import"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "ZS-88213"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2614"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 842,50"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 176,93"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.019,43"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000202"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur ZS-88213 Zuidwest Sanitair Import"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Zuidwest Sanitair Import"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZS-88213"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "842,50"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "176,93"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1019,43"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D03",
+   "bestand": "doc-03.txt",
+   "tekst": "Koelwerk Onderdelen (fictief)\nFactuur\n\nFactuurnummer : KW/2026/0931\nFactuurdatum  : 10-11-2026\nInkooporder   : PO-2617\n\n2 x Buitenunit airco 5 kW à € 890,00     € 1.780,00\n4 x Montageset leidingwerk à € 150,00    € 600,00\n\nTotaal excl. btw   € 2.380,00\nBtw 21%            € 499,80\nTotaal incl. btw   € 2.879,80\n\nLET OP: ons rekeningnummer is gewijzigd.\nGelieve te betalen op IBAN NL00 FICT 0000 0009 99",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Koelwerk Onderdelen · KW/2026/0931",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "KW/2026/0931"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "10-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2617"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 2.380,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 499,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 2.879,80"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000999"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "iban_wijkt_af",
+     "soort": "conflict",
+     "tekst": "IBAN op de factuur (NL00FICT0000000999) wijkt af van het bekende IBAN van deze leverancier (NL00FICT0000000303). Niet betalen voordat dit telefonisch is nagevraagd.",
+     "veld": "iban"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "10-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur KW/2026/0931 Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "KW/2026/0931"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "2380,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "499,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "2879,80"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D04",
+   "bestand": "doc-04.txt",
+   "tekst": "Markvaart Technische Groothandel (fictief)\nFACTUUR\nFactuurnummer: MV-2026-4502\nFactuurdatum: 14-11-2026\nUw inkooporder: PO-2620\n\n3 x Expansievat 18 liter à € 95,00       € 285,00\n6 x Afsluiter driekwart duims à € 35,00  € 210,00\n\nSubtotaal: € 495,00\nBTW 21%: € 103,95\nTotaal incl. BTW: € 598,95\nIBAN NL00 FICT 0000 0001 01",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Markvaart Technische Groothandel · MV-2026-4502",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "MV-2026-4502"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "14-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2620"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 495,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 103,95"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 598,95"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000101"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "bedrag_wijkt_af_van_inkooporder",
+     "soort": "conflict",
+     "tekst": "Bedrag excl. btw (€ 495,00) wijkt af van inkooporder PO-2620 (€ 465,00). Verschil: € 30,00.",
+     "veld": "bedrag_excl"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "14-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur MV-2026-4502 Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "MV-2026-4502"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "495,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "103,95"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "598,95"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D05",
+   "bestand": "doc-05.txt",
+   "tekst": "Wagenpark Service De Baronie (fictief)\nFactuur WS-10277\nDatum factuur: 09-11-2026\n\nBetreft: onderhoudsbeurt bestelbus\n\n1 x Onderhoudsbeurt groot à € 245,00     € 245,00\n1 x Remblokken vooras à € 73,00          € 73,00\n\nBedrag excl. btw: € 318,00\nBtw 21%: € 66,78\nTe betalen: € 394,78\n\nIBAN: NL00FICT0000000404",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Wagenpark Service De Baronie · WS-10277",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Wagenpark Service De Baronie"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "WS-10277"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "09-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": null
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 318,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 66,78"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 394,78"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000404"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "totaal_klopt_niet",
+     "soort": "conflict",
+     "tekst": "Bedrag excl. btw plus btw is € 384,78, maar het totaal op het document is € 394,78.",
+     "veld": "bedrag_incl"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "09-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "4500 Autokosten"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur WS-10277 Wagenpark Service De Baronie"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Wagenpark Service De Baronie"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "WS-10277"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "318,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "66,78"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "394,78"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D06",
+   "bestand": "doc-06.txt",
+   "tekst": "Kantoorhuis Papyrus (fictief)\nFactuurnummer: 2026-11-0456\nFactuurdatum: 11 november 2026\n\n4 x Doos kopieerpapier A4 à € 14,85      € 59,40\n2 x Tonercartridge zwart à € 13,50       € 27,00\n\nSubtotaal € 86,40\nBTW 21% € 18,14\nTotaal € 104,54\n\nBankrekening (IBAN): NL00 FICT 0000 0005 05",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Kantoorhuis Papyrus · 2026-11-0456",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Kantoorhuis Papyrus"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "2026-11-0456"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "11-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": null
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 86,40"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 18,14"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 104,54"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000505"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "11-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "4300 Kantoorkosten"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur 2026-11-0456 Kantoorhuis Papyrus"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Kantoorhuis Papyrus"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "2026-11-0456"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "86,40"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "18,14"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "104,54"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D07",
+   "bestand": "doc-07.txt",
+   "tekst": "Markvaart Technische Groothandel (fictief)\nHERINNERING / KOPIE FACTUUR\nFactuurnummer: MV-2026-4471\nFactuurdatum: 12-11-2026\nUw inkooporder: PO-2611\n\nSubtotaal: € 1.250,00\nBTW 21%: € 262,50\nTotaal incl. BTW: € 1.512,50\n\nVolgens onze administratie staat deze factuur nog open.\nIBAN NL00 FICT 0000 0001 01",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Markvaart Technische Groothandel · MV-2026-4471",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "MV-2026-4471"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2611"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.250,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 262,50"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.512,50"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000101"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "dubbele_factuur",
+     "soort": "conflict",
+     "tekst": "Factuurnummer MV-2026-4471 van deze leverancier komt ook voor in document D01. Mogelijk een dubbele factuur.",
+     "veld": "factuurnummer"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur MV-2026-4471 Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Markvaart Technische Groothandel"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "MV-2026-4471"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1250,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "262,50"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1512,50"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D08",
+   "bestand": "doc-08.txt",
+   "tekst": "Dakgoot Totaal Montage (fictief)\nFactuurnummer: 2026-118\nFactuurdatum: 15-11-2026\nBetreft: herstel dakdoorvoer na plaatsing rookgasafvoer\n\n1 x Herstel dakdoorvoer met materiaal à € 640,00   € 640,00\n\nTotaal excl. btw: € 640,00\nBtw 21%: € 134,40\nTotaal incl. btw: € 774,40\nIBAN: NL00 FICT 0000 0007 77",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Dakgoot Totaal Montage · 2026-118",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Dakgoot Totaal Montage"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "2026-118"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "15-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": null
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 640,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 134,40"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 774,40"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000777"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "leverancier_onbekend",
+     "soort": "let_op",
+     "tekst": "Leverancier 'Dakgoot Totaal Montage' staat niet in de stamgegevens. Controleer de gegevens en kies zelf een grootboekrekening.",
+     "veld": "leverancier"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "15-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": ""
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur 2026-118 Dakgoot Totaal Montage"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Dakgoot Totaal Montage"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "2026-118"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "640,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "134,40"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "774,40"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D09",
+   "bestand": "doc-09.txt",
+   "tekst": "Werkkleding De Overall (fictief)\nFACTUUR\nFactuurdatum: 12-11-2026\nKlantnummer: 20417\n\n5 x Werkbroek stretch à € 43,00          € 215,00\n\nSubtotaal: € 215,00\nBTW 21%: € 45,15\nTotaal incl. BTW: € 260,15\nIBAN: NL00FICT0000000606",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Werkkleding De Overall · geen nummer",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Werkkleding De Overall"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": null
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 215,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 45,15"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 260,15"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000606"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "factuurnummer_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Factuurnummer niet gevonden in het document.",
+     "veld": "factuurnummer"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "4400 Bedrijfskleding"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur (nummer ontbreekt) Werkkleding De Overall"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Werkkleding De Overall"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "215,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "45,15"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "260,15"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D10",
+   "bestand": "doc-10.txt",
+   "tekst": "Koelwerk Onderdelen (fictief)\nFactuur\n\nFactuurnummer : KW/2026/0958\nFactuurdatum  : 16-11-2026\nInkooporder   : PO-2623\n\n8 x Filterset binnenunit à € 140,00      € 1.120,00\n\nTotaal excl. btw   € 1.120,00\nBtw 9%             € 100,80\nTotaal incl. btw   € 1.220,80\nIBAN NL00 FICT 0000 0003 03",
+   "type": "inkoopfactuur",
+   "type_label": "Inkoopfactuur",
+   "titel": "Koelwerk Onderdelen · KW/2026/0958",
+   "velden": [
+    {
+     "sleutel": "leverancier",
+     "label": "Leverancier",
+     "waarde": "Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "factuurnummer",
+     "label": "Factuurnummer",
+     "waarde": "KW/2026/0958"
+    },
+    {
+     "sleutel": "factuurdatum",
+     "label": "Factuurdatum",
+     "waarde": "16-11-2026"
+    },
+    {
+     "sleutel": "inkooporder",
+     "label": "Inkooporder",
+     "waarde": "PO-2623"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.120,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 100,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.220,80"
+    },
+    {
+     "sleutel": "iban",
+     "label": "IBAN",
+     "waarde": "NL00FICT0000000303"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "laag_btw_tarief",
+     "soort": "let_op",
+     "tekst": "Er is 9% btw berekend. Controleer of het lage tarief hier terecht is.",
+     "veld": "btw_bedrag"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "16-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Inkoop"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "7000 Inkoop materialen"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1600 Crediteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Factuur KW/2026/0958 Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Koelwerk Onderdelen"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "KW/2026/0958"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1120,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "I9"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "100,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1220,80"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D11",
+   "bestand": "doc-11.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42110\nDatum: 12-11-2026\nKlant: T. Brouwers\nAdres: Lindelaan 14, Markhoven\nWerkzaamheden: Vervangen cv-ketel\n\n1 x Cv-ketel HR 24 kW à € 1.450,00       € 1.450,00\n1 x Montage en inregelen à € 480,00      € 480,00\n\nSubtotaal: € 1.930,00\nBTW 21%: € 405,30\nTotaal incl. BTW: € 2.335,30\n\nUitvoerdatum: 26-11-2026\nAkkoord klant: ja, getekend op 12-11-2026",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "T. Brouwers · ZK-42110",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42110"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "T. Brouwers"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Lindelaan 14, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Vervangen cv-ketel"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "26-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.930,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 405,30"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 2.335,30"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Vervangen cv-ketel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "T. Brouwers"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42110"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1930,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "405,30"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "2335,30"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "26-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D12",
+   "bestand": "doc-12.txt",
+   "tekst": "OPDRACHTBON Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42111\nOrderdatum: 12-11-2026\nNaam klant: M. Peeters\nAdres: Kerkpad 3, Markhoven\nOmschrijving: Airco plaatsen in slaapkamer\n\n1 x Airco split-unit 2,5 kW à € 1.180,00 € 1.180,00\n1 x Montage en leidingwerk à € 390,00    € 390,00\n\nSubtotaal: € 1.570,00\nBTW 21%: € 329,70\nTotaal incl. BTW: € 1.899,70\n\nGewenste uitvoerdatum: 03-12-2026\nHandtekening klant: getekend",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "M. Peeters · ZK-42111",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42111"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "M. Peeters"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Kerkpad 3, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Airco plaatsen in slaapkamer"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "03-12-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.570,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 329,70"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.899,70"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "12-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Airco plaatsen in slaapkamer"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "M. Peeters"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42111"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1570,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "329,70"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1899,70"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "03-12-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D13",
+   "bestand": "doc-13.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42112\nDatum: 13-11-2026\nKlant: J. van Gils\nAdres: Molenstraat 27, Markhoven\nWerkzaamheden: Plaatsen vloerverwarming aanbouw\n\n1 x Vloerverwarming 18 m2 à € 1.260,00   € 1.260,00\n1 x Verdeler 5 groepen à € 340,00        € 340,00\n\nSubtotaal: € 1.600,00\nBTW 21%: € 336,00\nTotaal incl. BTW: € 1.936,00\n\nUitvoerdatum: 01-12-2026\nAkkoord klant: (nog niet getekend)",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "J. van Gils · ZK-42112",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42112"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "J. van Gils"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Molenstraat 27, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Plaatsen vloerverwarming aanbouw"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "01-12-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 1.600,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 336,00"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 1.936,00"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": null
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "akkoord_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Akkoord klant niet gevonden in het document.",
+     "veld": "akkoord"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Plaatsen vloerverwarming aanbouw"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "J. van Gils"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42112"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "1600,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "336,00"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "1936,00"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "01-12-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D14",
+   "bestand": "doc-14.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42113\nDatum: 13-11-2026\nKlant: R. Aksoy\nAdres: Wilgenlaan 9, Markhoven\nWerkzaamheden: Plaatsen twee radiatoren\n\n2 x Radiator type 22 à € 310,00          € 620,00\n1 x Montage à € 180,00                   € 180,00\n\nSubtotaal: € 780,00\nBTW 21%: € 163,80\nTotaal incl. BTW: € 943,80\n\nUitvoerdatum: 27-11-2026\nAkkoord klant: ja",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "R. Aksoy · ZK-42113",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42113"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "R. Aksoy"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Wilgenlaan 9, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Plaatsen twee radiatoren"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "27-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 780,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 163,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 943,80"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "regels_tellen_niet_op",
+     "soort": "conflict",
+     "tekst": "De regels tellen op tot € 800,00, maar het subtotaal is € 780,00.",
+     "veld": "bedrag_excl"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Plaatsen twee radiatoren"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "R. Aksoy"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42113"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "780,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "163,80"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "943,80"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "27-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D15",
+   "bestand": "doc-15.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer:\nDatum: 13-11-2026\nKlant: S. Hermans\nAdres: Dorpsstraat 41, Markhoven\nWerkzaamheden: Vervangen keukenkraan\n\n1 x Keukenkraan eengreeps à € 189,00     € 189,00\n1 x Montage à € 85,00                    € 85,00\n\nSubtotaal: € 274,00\nBTW 21%: € 57,54\nTotaal incl. BTW: € 331,54\n\nUitvoerdatum: 25-11-2026\nAkkoord klant: ja",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "S. Hermans · geen nummer",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "S. Hermans"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Dorpsstraat 41, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Vervangen keukenkraan"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "25-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 274,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 57,54"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 331,54"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "opdrachtnummer_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Opdrachtnummer niet gevonden in het document.",
+     "veld": "opdrachtnummer"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Vervangen keukenkraan"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "S. Hermans"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "274,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "57,54"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "331,54"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "25-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D16",
+   "bestand": "doc-16.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42115\nDatum: 13-11-2026\nKlant: L. de Wit\nAdres: Akkerweg 2, Markhoven\nWerkzaamheden: Plaatsen buitenkraan\n\n1 x Buitenkraan vorstvrij à € 68,00      € 68,00\n1 x Montage à € 95,00                    € 95,00\n\nSubtotaal: € 163,00\nBTW 21%: € 34,23\nTotaal incl. BTW: € 197,23\n\nUitvoerdatum: 05-11-2026\nAkkoord klant: ja",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "L. de Wit · ZK-42115",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42115"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "L. de Wit"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Akkerweg 2, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Plaatsen buitenkraan"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "05-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 163,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 34,23"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 197,23"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "uitvoerdatum_voor_orderdatum",
+     "soort": "conflict",
+     "tekst": "Uitvoerdatum 05-11-2026 ligt vóór de orderdatum 13-11-2026.",
+     "veld": "uitvoerdatum"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "13-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Plaatsen buitenkraan"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "L. de Wit"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42115"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "163,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "34,23"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "197,23"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "05-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D17",
+   "bestand": "doc-17.txt",
+   "tekst": "OPDRACHTBON Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42116\nOrderdatum: 14-11-2026\nNaam klant: F. Goossens\nAdres: Parklaan 18, Markhoven\nOmschrijving: Onderhoudscontract cv-ketel, per jaar\n\n1 x Onderhoudscontract cv-ketel (1 jaar) à € 129,00   € 129,00\n\nSubtotaal: € 129,00\nBTW 21%: € 27,09\nTotaal incl. BTW: € 156,09\n\nGewenste uitvoerdatum: 08-12-2026\nHandtekening klant: getekend",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "F. Goossens · ZK-42116",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42116"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "F. Goossens"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Parklaan 18, Markhoven"
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "14-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Onderhoudscontract cv-ketel, per jaar"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "08-12-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 129,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 27,09"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 156,09"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "14-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8100 Omzet onderhoud"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Onderhoudscontract cv-ketel, per jaar"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "F. Goossens"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42116"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "129,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "27,09"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "156,09"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "08-12-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D18",
+   "bestand": "doc-18.txt",
+   "tekst": "ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)\n\nOpdrachtnummer: ZK-42117\nDatum: 16-11-2026\nKlant: A. Rombouts\nAdres:\nWerkzaamheden: Ontluchten en inregelen radiatoren\n\n1 x Inregelen installatie à € 145,00     € 145,00\n\nSubtotaal: € 145,00\nBTW 21%: € 30,45\nTotaal incl. BTW: € 175,45\n\nUitvoerdatum: 30-11-2026\nAkkoord klant: ja",
+   "type": "orderformulier",
+   "type_label": "Orderformulier",
+   "titel": "A. Rombouts · ZK-42117",
+   "velden": [
+    {
+     "sleutel": "opdrachtnummer",
+     "label": "Opdrachtnummer",
+     "waarde": "ZK-42117"
+    },
+    {
+     "sleutel": "klant",
+     "label": "Klant",
+     "waarde": "A. Rombouts"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": null
+    },
+    {
+     "sleutel": "orderdatum",
+     "label": "Orderdatum",
+     "waarde": "16-11-2026"
+    },
+    {
+     "sleutel": "werk",
+     "label": "Werkzaamheden",
+     "waarde": "Ontluchten en inregelen radiatoren"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "30-11-2026"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "€ 145,00"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "€ 30,45"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "€ 175,45"
+    },
+    {
+     "sleutel": "akkoord",
+     "label": "Akkoord klant",
+     "waarde": "ja"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "adres_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Adres niet gevonden in het document.",
+     "veld": "adres"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "16-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Dagboek",
+     "waarde": "Verkooporders"
+    },
+    {
+     "sleutel": "rekening",
+     "label": "Grootboekrekening",
+     "waarde": "8000 Omzet installatie"
+    },
+    {
+     "sleutel": "tegenrekening",
+     "label": "Tegenrekening",
+     "waarde": "1300 Debiteuren"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Ontluchten en inregelen radiatoren"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "A. Rombouts"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-42117"
+    },
+    {
+     "sleutel": "bedrag_excl",
+     "label": "Bedrag excl. btw",
+     "waarde": "145,00"
+    },
+    {
+     "sleutel": "btw_code",
+     "label": "Btw-code",
+     "waarde": "V21"
+    },
+    {
+     "sleutel": "btw_bedrag",
+     "label": "Btw-bedrag",
+     "waarde": "30,45"
+    },
+    {
+     "sleutel": "bedrag_incl",
+     "label": "Bedrag incl. btw",
+     "waarde": "175,45"
+    },
+    {
+     "sleutel": "uitvoerdatum",
+     "label": "Uitvoerdatum",
+     "waarde": "30-11-2026"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D19",
+   "bestand": "doc-19.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 16-11-2026\n\nNaam: Marieke Bos\nAdres: Hazelaarstraat 5, Markhoven\nTelefoon: 06 00000011\nE-mail: marieke.bos@voorbeeld.example\nSoort werk: Onderhoud cv-ketel\nGewenste datum: 24-11-2026\nDagdeel: ochtend\nContractnummer: ZK-39410\nOpmerking: graag een half uur van tevoren bellen.",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Marieke Bos · Onderhoud cv-ketel",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Marieke Bos"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Hazelaarstraat 5, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000011 / marieke.bos@voorbeeld.example"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Onderhoud cv-ketel"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "24-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "ochtend"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": "ZK-39410"
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "24-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "08:00-12:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Onderhoud cv-ketel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Marieke Bos"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Hazelaarstraat 5, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-39410"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D20",
+   "bestand": "doc-20.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 16-11-2026\n\nNaam: Rob Claessens\nAdres: Veldweg 30, Markhoven\nTelefoon: 06 00000012\nE-mail: rob.claessens@voorbeeld.example\nSoort werk: Opname voor offerte vloerverwarming\nGewenste datum: 26-11-2026\nDagdeel: middag\nContractnummer:\nOpmerking: aanbouw is nog in aanbouw, laarzen aanbevolen.",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Rob Claessens · Opname voor offerte vloerverwarming",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Rob Claessens"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Veldweg 30, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000012 / rob.claessens@voorbeeld.example"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Opname voor offerte vloerverwarming"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "26-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "middag"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "26-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "13:00-17:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Opname voor offerte vloerverwarming"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Rob Claessens"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Veldweg 30, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D21",
+   "bestand": "doc-21.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 15-11-2026\n\nNaam: Daan Willems\nAdres: Singel 7, Markhoven\nTelefoon: 06 00000013\nE-mail:\nSoort werk: Installatie airco\nGewenste datum: 22-11-2026\nDagdeel: ochtend\nContractnummer:\nOpmerking: doordeweeks ben ik niet thuis.",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Daan Willems · Installatie airco",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Daan Willems"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Singel 7, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000013"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Installatie airco"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "22-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "ochtend"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "15-11-2026"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "datum_op_zondag",
+     "soort": "conflict",
+     "tekst": "Gewenste datum 22-11-2026 valt op een zondag.",
+     "veld": "gewenste_datum"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "22-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "08:00-12:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "4 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Installatie airco"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Daan Willems"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Singel 7, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D22",
+   "bestand": "doc-22.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 17-11-2026\n\nNaam: Petra Lambregts\nAdres: Heideweg 12, Markhoven\nTelefoon: 06 00000014\nE-mail:\nSoort werk: Storing cv-ketel\nGewenste datum: zo snel mogelijk\nDagdeel: maakt niet uit\nContractnummer:\nOpmerking: display van de ketel is zwart.",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Petra Lambregts · Storing cv-ketel",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Petra Lambregts"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Heideweg 12, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000014"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Storing cv-ketel"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": null
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": null
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "17-11-2026"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "datum_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Gewenste datum niet gevonden in het document.",
+     "veld": "gewenste_datum"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": ""
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "nog te bepalen"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1,5 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Storing cv-ketel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Petra Lambregts"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Heideweg 12, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D23",
+   "bestand": "doc-23.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 16-11-2026\n\nNaam: Gerard Pols\nAdres: Kastanjelaan 21, Markhoven\nTelefoon:\nE-mail:\nSoort werk: Onderhoud cv-ketel\nGewenste datum: 25-11-2026\nDagdeel: middag\nContractnummer: ZK-38120\nOpmerking:",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Gerard Pols · Onderhoud cv-ketel",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Gerard Pols"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Kastanjelaan 21, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": null
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Onderhoud cv-ketel"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "25-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "middag"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": "ZK-38120"
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "contact_ontbreekt",
+     "soort": "ontbreekt",
+     "tekst": "Telefoon of e-mail niet gevonden in het document.",
+     "veld": "contact"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "25-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "13:00-17:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Onderhoud cv-ketel"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Gerard Pols"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Kastanjelaan 21, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": "ZK-38120"
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D24",
+   "bestand": "doc-24.txt",
+   "tekst": "AFSPRAAKVERZOEK (via website)\nOntvangen: 16-11-2026\n\nNaam: Yvonne Dekkers\nAdres: Rozenhof 4, Markhoven\nTelefoon: 06 00000015\nE-mail: y.dekkers@voorbeeld.example\nSoort werk: Onderhoud airco\nGewenste datum: 10-11-2026\nDagdeel: ochtend\nContractnummer:\nOpmerking:",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Yvonne Dekkers · Onderhoud airco",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Yvonne Dekkers"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Rozenhof 4, Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "06 00000015 / y.dekkers@voorbeeld.example"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Onderhoud airco"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "10-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "ochtend"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [
+    {
+     "code": "datum_in_verleden",
+     "soort": "conflict",
+     "tekst": "Gewenste datum 10-11-2026 ligt vóór de datum van ontvangst 16-11-2026.",
+     "veld": "gewenste_datum"
+    }
+   ],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "10-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "08:00-12:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Onderhoud airco"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Yvonne Dekkers"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Rozenhof 4, Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  },
+  {
+   "id": "D25",
+   "bestand": "doc-25.txt",
+   "tekst": "Van: Sophie Meijer <sophie.meijer@voorbeeld.example>\nOntvangen: 16-11-2026\nOnderwerp: Afspraak onderhoud airco\n\nBeste,\n\nGraag maak ik een afspraak voor het jaarlijkse onderhoud van de airco.\nHet liefst op 27 november in de middag.\nOns adres is Beukenhof 8 in Markhoven.\n\nMet vriendelijke groet,\nSophie Meijer",
+   "type": "afspraakverzoek",
+   "type_label": "Afspraakverzoek",
+   "titel": "Sophie Meijer · Afspraak onderhoud airco",
+   "velden": [
+    {
+     "sleutel": "naam",
+     "label": "Naam",
+     "waarde": "Sophie Meijer"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Beukenhof 8 in Markhoven"
+    },
+    {
+     "sleutel": "contact",
+     "label": "Telefoon of e-mail",
+     "waarde": "sophie.meijer@voorbeeld.example"
+    },
+    {
+     "sleutel": "soort_werk",
+     "label": "Soort werk",
+     "waarde": "Afspraak onderhoud airco"
+    },
+    {
+     "sleutel": "gewenste_datum",
+     "label": "Gewenste datum",
+     "waarde": "27-11-2026"
+    },
+    {
+     "sleutel": "dagdeel",
+     "label": "Dagdeel",
+     "waarde": "middag"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Contract-/opdrachtnummer",
+     "waarde": null
+    },
+    {
+     "sleutel": "ontvangen",
+     "label": "Ontvangen op",
+     "waarde": "16-11-2026"
+    }
+   ],
+   "meldingen": [],
+   "boeking": [
+    {
+     "sleutel": "datum",
+     "label": "Datum",
+     "waarde": "27-11-2026"
+    },
+    {
+     "sleutel": "dagboek",
+     "label": "Agenda",
+     "waarde": "Planning"
+    },
+    {
+     "sleutel": "tijdvak",
+     "label": "Tijdvak",
+     "waarde": "13:00-17:00"
+    },
+    {
+     "sleutel": "duur",
+     "label": "Geschatte duur",
+     "waarde": "1 uur"
+    },
+    {
+     "sleutel": "omschrijving",
+     "label": "Omschrijving",
+     "waarde": "Afspraak onderhoud airco"
+    },
+    {
+     "sleutel": "relatie",
+     "label": "Relatie",
+     "waarde": "Sophie Meijer"
+    },
+    {
+     "sleutel": "adres",
+     "label": "Adres",
+     "waarde": "Beukenhof 8 in Markhoven"
+    },
+    {
+     "sleutel": "referentie",
+     "label": "Referentie",
+     "waarde": ""
+    }
+   ],
+   "bron": "regels"
+  }
+ ]
+}

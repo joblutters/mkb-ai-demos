@@ -1,0 +1,12 @@
+AFSPRAAKVERZOEK (via website)
+Ontvangen: 16-11-2026
+
+Naam: Yvonne Dekkers
+Adres: Rozenhof 4, Markhoven
+Telefoon: 06 00000015
+E-mail: y.dekkers@voorbeeld.example
+Soort werk: Onderhoud airco
+Gewenste datum: 10-11-2026
+Dagdeel: ochtend
+Contractnummer:
+Opmerking:

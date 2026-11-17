@@ -1,0 +1,17 @@
+ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)
+
+Opdrachtnummer:
+Datum: 13-11-2026
+Klant: S. Hermans
+Adres: Dorpsstraat 41, Markhoven
+Werkzaamheden: Vervangen keukenkraan
+
+1 x Keukenkraan eengreeps à € 189,00     € 189,00
+1 x Montage à € 85,00                    € 85,00
+
+Subtotaal: € 274,00
+BTW 21%: € 57,54
+Totaal incl. BTW: € 331,54
+
+Uitvoerdatum: 25-11-2026
+Akkoord klant: ja

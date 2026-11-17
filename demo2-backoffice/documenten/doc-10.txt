@@ -1,0 +1,13 @@
+Koelwerk Onderdelen (fictief)
+Factuur
+
+Factuurnummer : KW/2026/0958
+Factuurdatum  : 16-11-2026
+Inkooporder   : PO-2623
+
+8 x Filterset binnenunit à € 140,00      € 1.120,00
+
+Totaal excl. btw   € 1.120,00
+Btw 9%             € 100,80
+Totaal incl. btw   € 1.220,80
+IBAN NL00 FICT 0000 0003 03

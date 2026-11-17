@@ -1,0 +1,17 @@
+ORDERFORMULIER Zuiderkroon Installatietechniek (fictief)
+
+Opdrachtnummer: ZK-42115
+Datum: 13-11-2026
+Klant: L. de Wit
+Adres: Akkerweg 2, Markhoven
+Werkzaamheden: Plaatsen buitenkraan
+
+1 x Buitenkraan vorstvrij à € 68,00      € 68,00
+1 x Montage à € 95,00                    € 95,00
+
+Subtotaal: € 163,00
+BTW 21%: € 34,23
+Totaal incl. BTW: € 197,23
+
+Uitvoerdatum: 05-11-2026
+Akkoord klant: ja
