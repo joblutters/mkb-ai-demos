@@ -20,6 +20,7 @@ def analyse_with_rules(message):
         "categorie": analysis["categorie"],
         "urgentie": analysis["urgentie"],
         "gegevens": analysis["gegevens"],
+        "onzeker": analysis["onzeker"],
         "reden": analysis["reden"],
         "actie": action,
         "concept": reply,
@@ -40,6 +41,7 @@ def process(messages, use_live=False, api_key=None, model=live.DEFAULT_MODEL, tr
                 kwargs = {"transport": transport} if transport else {}
                 result = live.analyse_live(message, api_key, model, **kwargs)
                 result["bron"] = "claude"
+                result["onzeker"] = False  # the live mode does not report uncertainty
                 live_count += 1
             except live.LiveError as error:
                 log(f"  bericht {message['id']}: live-modus mislukt ({error}); vaste regels gebruikt")
@@ -64,6 +66,30 @@ def build_meta(total, live_count, model):
         "bron_label": label,
         "gegenereerd_op": datetime.now().strftime("%Y-%m-%dT%H:%M"),
     }
+
+
+def _summary(report):
+    """Compact version of an evaluation report, for the page: totals and number correct per field."""
+    summary = {"totaal": report["total"]}
+    summary.update({field: info["correct"] for field, info in report["fields"].items()})
+    return summary
+
+
+def quality(results, input_path, labels_path):
+    """How often the analysis matches the hand-made labels: demo set and control set.
+
+    The demo set is only scored when the standard input file is used (the labels belong to it).
+    The control set is always scored with the rules, because it exists to check the rules.
+    """
+    scores = {}
+    same_input = os.path.abspath(input_path) == os.path.abspath(config.DEFAULT_INPUT)
+    if same_input and os.path.exists(labels_path):
+        scores["demoset"] = _summary(evaluate.evaluate(results, storage.read_labels(labels_path)))
+    if os.path.exists(config.CONTROL_INPUT) and os.path.exists(config.CONTROL_LABELS):
+        control_results, _ = process(storage.read_messages(config.CONTROL_INPUT))
+        scores["controleset"] = _summary(
+            evaluate.evaluate(control_results, storage.read_labels(config.CONTROL_LABELS)))
+    return scores
 
 
 def main(argv=None, transport=None, log=print):
@@ -91,7 +117,13 @@ def main(argv=None, transport=None, log=print):
             log(f"Fout bij het lezen van de handlabels: {error}")
             return 1
         log(evaluate.format_report(evaluate.evaluate(results, labels),
-                                   f"Vaste regels vergeleken met handlabels ({args.labels}):"))
+                                   "DEMOSET: de berichten waarop de vaste regels zijn afgesteld"))
+        if os.path.exists(config.CONTROL_INPUT) and os.path.exists(config.CONTROL_LABELS):
+            control_results, _ = process(storage.read_messages(config.CONTROL_INPUT), log=log)
+            log("")
+            log(evaluate.format_report(
+                evaluate.evaluate(control_results, storage.read_labels(config.CONTROL_LABELS)),
+                "CONTROLESET: nieuwe berichten die de regels nooit hebben gezien (eerlijkste graadmeter)"))
         return 0
 
     api_key = live.get_api_key()
@@ -102,6 +134,7 @@ def main(argv=None, transport=None, log=print):
         log(f"Live-modus: {len(messages)} berichten gaan naar de Claude API (model {args.model}).")
     results, live_count = process(messages, use_live, api_key, args.model, transport, log)
     meta = build_meta(len(results), live_count, args.model)
+    meta["kwaliteit"] = quality(results, args.input, args.labels)
     storage.write_results(args.output, meta, results)
     log(f"{len(results)} berichten verwerkt ({meta['bron_label']}).")
     log(f"Resultaten geschreven naar {args.output}")

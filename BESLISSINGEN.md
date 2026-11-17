@@ -36,8 +36,7 @@ Punten met **[NAKIJKEN]** zijn keuzes waar jij als eigenaar van de demo iets van
 12. **De pagina toont nu de uitvoer van de regelgebaseerde pipeline, niet meer de handgeschreven set uit fase 1.**
     Reden: zo is alles wat je laat zien na te maken met één commando (`py -m pipeline`) en eerlijk uit te leggen. Een test controleert dat `data/resultaten.js` precies is wat de pipeline maakt.
     Nadeel: de concepten zijn vaste tekstblokken en dus algemener dan de handgeschreven antwoorden.
-    De handgeschreven set staat nog in `data/archief/resultaten-fase1-handgeschreven.js`.
-    **[NAKIJKEN]** Wil je in een demo liever de handgeschreven antwoorden tonen? Kopieer dat bestand dan over `data/resultaten.js`. Zeg er dan wel bij dat die antwoorden vooraf door een AI-model (Claude) zijn geschreven tijdens het bouwen, en niet door de pipeline. De test `test_results_file_matches_rule_based_output` wordt dan overgeslagen.
+    De handgeschreven set is bewaard als `data/voorbeeld-ai-antwoorden.js` en wordt sinds fase 4 getoond in het uitklapblok "Ter vergelijking" (zie beslissing 22).
 
 13. **De handgeschreven analyses uit fase 1 zijn hergebruikt als handlabels** (`data/handlabels.csv`). Met `py -m pipeline --evaluate` zie je hoe vaak de vaste regels het met die labels eens zijn. Let op: de regels zijn afgesteld op dezelfde 40 berichten, dus die score zegt weinig over nieuwe berichten.
 
@@ -54,3 +53,22 @@ Punten met **[NAKIJKEN]** zijn keuzes waar jij als eigenaar van de demo iets van
 19. **Als één bericht in live-modus mislukt, vallen we voor dat bericht terug op de vaste regels.** Zo is er altijd een compleet resultatenbestand. Bij elk resultaat staat in het veld `bron` of het van "regels" of "claude" komt.
 
 20. **Code en commentaar in het Engels, meldingen op het scherm in het Nederlands.** Jij vroeg om Engelse code; de meldingen lees jij (en straks misschien een klant), dus die zijn Nederlands.
+
+## Fase 4: kritische review
+
+Ik heb de demo bekeken als sceptische ondernemer en als recruiter die een implementatieconsultant zoekt. De vijf zwakste punten en wat ik eraan heb gedaan:
+
+21. **Zwak punt: het eerste concept in de demo negeerde wat de klant schreef.** De klant met wateroverlast meldde dat de hoofdkraan al dicht was en dat ze de voicemail kreeg; het concept vroeg haar toch de kraan dicht te draaien. Opgelost met twee extra regels: niet vragen wat de klant al deed, en bij "voicemail" of "geen gehoor" een excuus plus de actie "nu terugbellen". Dit blijft lapwerk: regels vangen alleen wat je vooraf bedenkt.
+
+22. **Zwak punt: "waar is de AI?"** De getoonde concepten komen van vaste regels, dus een kijker ziet nergens wat een AI-model toevoegt. Opgelost met het uitklapblok "Ter vergelijking: een antwoord geschreven door een AI-model (voorbeeld)" onder elk concept. Die antwoorden heb ik (Claude) in fase 1 geschreven; het blok zegt er duidelijk bij dat ze vooraf zijn gemaakt en niet uit de pipeline komen.
+    **[NAKIJKEN]** Dit is de keuze waar je het meest over moet nadenken. Het voordeel: je laat het verschil eerlijk zien. Het risico: een kijker onthoudt het mooie AI-antwoord en vergeet dat de live-modus niet is getest. Wil je dat risico niet, verwijder dan de regel met `voorbeeld-ai-antwoorden.js` uit `index.html`; het blok verdwijnt dan vanzelf.
+
+23. **Zwak punt: de regels waren alleen getoetst op de berichten waarop ze zijn afgesteld.** Opgelost met een controleset van 12 nieuwe berichten, geschreven nadat de regels af waren. Uitkomst: categorie 7 van 12 goed, urgentie 6 van 12. Ik heb de regels daarna bewust niet bijgesteld, anders is het geen eerlijke toets meer. De cijfers staan in de demo (tabblad "Over deze demo") en in de README.
+    **[NAKIJKEN]** De controleset is door mij geschreven, net als de regels. Ik heb geprobeerd te schrijven zoals klanten schrijven en niet naar de trefwoorden toe, maar een buitenstaander had het zuiverder gedaan. Schrijf zelf tien berichten zoals jij ze uit je werk kent, zet ze in `data/controle_berichten.csv` en kijk wat er gebeurt.
+    **[NAKIJKEN]** De lage score is een eerlijk maar ongemakkelijk cijfer om te tonen. Ik vind dat het de demo sterker maakt (je laat zien dat je meet), maar het is jouw portfolio.
+
+24. **Zwak punt: de assistent liet niet zien wanneer hij twijfelde.** Opgelost met het label "Onzeker": als geen trefwoord past of twee categorieën bijna even hoog scoren, krijgt het bericht dat label in de lijst en een waarschuwing in de analyse. In de demoset geldt dat voor één bericht (Ans Rombouts, klacht of factuur).
+
+25. **Zwak punt: beoordelingen waren niet te exporteren, terwijl het pilotvoorstel op meten leunt.** Opgelost met de knop "Beoordelingen exporteren (CSV)" op het dashboard. De inhoud van het bestand is getest; het daadwerkelijk opslaan via de browser heb ik niet kunnen testen.
+
+Wat ik bewust **niet** heb gedaan: de regels slimmer maken om de controleset beter te laten scoren, en de handgeschreven AI-antwoorden als hoofdresultaat tonen. Beide zouden de demo mooier maken dan hij is.

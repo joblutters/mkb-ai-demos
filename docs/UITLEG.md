@@ -26,7 +26,9 @@ Eén bestand met drie soorten inhoud: de opbouw (HTML), het uiterlijk (CSS) en h
 - het bericht van de klant, precies zoals het binnenkwam;
 - de analyse: categorie, urgentie, naam, opdracht- of factuurnummer en de datum die de klant noemt. Staat er "niet gevonden in bericht", dan stond het er niet in of hebben de regels het gemist;
 - de voorgestelde actie voor de medewerker, en onder "Waarom" de trefwoorden die tot deze indeling leidden;
-- het conceptantwoord, in een tekstvak dat je kunt aanpassen.
+- soms het label **Onzeker**: de regels vonden geen duidelijke winnaar (geen trefwoord, of twee categorieën die bijna even hoog scoren). Dat bericht verdient extra aandacht;
+- het conceptantwoord, in een tekstvak dat je kunt aanpassen;
+- onder het concept een uitklapbaar blok **"Ter vergelijking: een antwoord geschreven door een AI-model"**. Dat is een antwoord op hetzelfde bericht dat vooraf door een AI-model (Claude) is geschreven toen de demo werd gebouwd. Het laat het verschil zien tussen vaste tekstblokken en een model dat de tekst begrijpt. Het komt niet uit de pipeline. Met de knop eronder neem je de tekst over in het concept; dat telt als een aanpassing.
 
 **Knoppen.**
 
@@ -55,6 +57,10 @@ Voor elk concept dat ongewijzigd is goedgekeurd rekent de pagina 4 − 1 = 3 min
 
 **Voorbeeldsessie.** De knop "Voorbeeldsessie laden (gesimuleerd)" doet alsof een medewerker 35 berichten heeft beoordeeld (20 ongewijzigd goedgekeurd, 10 aangepast, 5 afgewezen). Handig voor een schermopname van het dashboard. Het dashboard toont dan een gele waarschuwing, omdat deze cijfers nagespeeld zijn.
 
+**Exporteren.** De knop "Beoordelingen exporteren (CSV)" op het dashboard maakt een bestand met per bericht de status, of het concept is aangepast en de definitieve tekst. In een pilot is zo'n bestand het bewijs voor de cijfers.
+
+**Over deze demo.** Het derde tabblad zegt wat echt is en wat is nagespeeld, en toont de tabel "Hoe vaak klopt de analyse?". Die cijfers schrijft de pipeline zelf in `resultaten.js` (zie paragraaf 4, Controleren).
+
 **Zelftest.** Open je `index.html?zelftest=1`, dan speelt de pagina zelf een aantal handelingen na (goedkeuren, aanpassen, afwijzen, filteren, dashboard) en toont onderaan of alles klopte. De zelftest werkt in een tijdelijk geheugen en raakt je opgeslagen demo niet aan.
 
 ## 3. De gegevensbestanden (map `data/`)
@@ -62,7 +68,8 @@ Voor elk concept dat ongewijzigd is goedgekeurd rekent de pagina 4 − 1 = 3 min
 - `berichten.csv`: de 40 verzonnen klantberichten. Kolommen: `id`, `kanaal` (email, whatsapp of formulier), `ontvangen`, `afzender`, `contact`, `onderwerp`, `tekst`. Je kunt het openen in Excel.
 - `resultaten.js`: wat de pagina laadt. Het is een klein JavaScript-bestand met daarin alle berichten plus de analyse. Het is een `.js`-bestand en geen `.json`, omdat een browser om veiligheidsredenen geen losse gegevensbestanden van je eigen schijf mag inlezen, maar wel een script.
 - `handlabels.csv`: per bericht de categorie, urgentie, naam en het nummer zoals die met de hand zijn vastgesteld. Dit is het "antwoordenblad" waarmee je de regels controleert.
-- `archief/resultaten-fase1-handgeschreven.js`: de eerste versie van de resultaten, met antwoorden die vooraf door een AI-model (Claude) zijn uitgeschreven tijdens het bouwen. Wordt niet gebruikt door de pagina.
+- `controle_berichten.csv` en `controle_labels.csv`: de controleset. Twaalf extra berichten met hun labels, geschreven nadat de regels af waren. De regels zijn daarna niet meer aangepast. Deze berichten staan niet in de inbox; ze dienen alleen om de regels eerlijk te toetsen.
+- `voorbeeld-ai-antwoorden.js`: de antwoorden die vooraf door een AI-model (Claude) zijn geschreven tijdens het bouwen. De pagina toont ze alleen in het blok "Ter vergelijking".
 
 ## 4. De pipeline (map `pipeline/`)
 
@@ -89,7 +96,14 @@ Belangrijk om eerlijk te kunnen zeggen: **dit zijn vaste regels, geen kunstmatig
 
 **Opslaan** (`storage.py`). Leest het CSV-bestand en schrijft `resultaten.js`.
 
-**Controleren** (`evaluate.py`). `py -m pipeline --evaluate` vergelijkt de uitkomst van de regels met `handlabels.csv` en laat per onderdeel zien hoeveel er klopt en welke berichten afwijken.
+De tekstblokken letten op een paar dingen die de klant zelf al zegt. Schrijft de klant dat de kraan al dicht is, dan vraagt het concept dat niet nog een keer. Kreeg de klant de voicemail, dan begint het concept met een excuus en zegt de actie: nu terugbellen.
+
+**Controleren** (`evaluate.py`). `py -m pipeline --evaluate` vergelijkt de uitkomst van de regels met de handlabels en laat per onderdeel zien hoeveel er klopt en welke berichten afwijken. Dat gebeurt voor twee sets:
+
+- de **demoset**: de 40 berichten in de inbox. Hierop zijn de regels afgesteld, dus de score is hoog (categorie 40 van 40, urgentie 38 van 40). Dat is geflatteerd;
+- de **controleset**: 12 nieuwe berichten die de regels nooit hebben gezien. Hier is de score veel lager: categorie 7 van 12, urgentie 6 van 12.
+
+Dat verschil is de belangrijkste les van deze demo. Vaste regels herkennen wat ze kennen. Schrijft een klant "de thermostaat reageert nergens op" in plaats van "storing", dan missen ze het. Een AI-model dat de tekst begrijpt heeft daar minder last van, maar ook dat moet je meten voordat je het gelooft.
 
 ## 5. Live-modus (`live.py`)
 
@@ -123,11 +137,11 @@ De map is een lokale git-opslag: elke bouwfase is vastgelegd als een "commit". Z
 
 ## 8. Vragen die je kunt krijgen
 
-**"Is dit AI?"** De pagina toont resultaten die vooraf zijn klaargezet. In deze demo zijn ze gemaakt met vaste regels. De pipeline heeft ook een stand waarin een AI-model (Claude) het werk doet; die stand is gebouwd maar nog niet met de echte dienst getest.
+**"Is dit AI?"** De pagina toont resultaten die vooraf zijn klaargezet. In deze demo zijn de analyses en concepten gemaakt met vaste regels. Onder elk concept kun je ter vergelijking een antwoord uitklappen dat vooraf door een AI-model (Claude) is geschreven; dat is een voorbeeld en komt niet uit de pipeline. De pipeline heeft ook een stand waarin een AI-model het werk doet; die stand is gebouwd maar nog niet met de echte dienst getest.
 
 **"Verstuurt dit echt mail?"** Nee. Verzenden is gesimuleerd. Een koppeling met een mailbox of WhatsApp is er niet.
 
-**"Hoe vaak zit het fout?"** Op de 40 demoberichten wijken de regels bij 2 berichten af van de handlabels (allebei de urgentie). Dat zegt weinig over nieuwe berichten, want de regels zijn op deze berichten afgesteld. Hoe goed het werkt bij een echt bedrijf moet je meten in een pilot.
+**"Hoe vaak zit het fout?"** Op de 40 demoberichten wijken de regels bij 2 berichten af van de handlabels (allebei de urgentie). Dat is geflatteerd, want de regels zijn op deze berichten afgesteld. Op 12 nieuwe berichten klopt de categorie bij 7 en de urgentie bij 6. De cijfers staan op het tabblad "Over deze demo". Hoe goed het werkt bij een echt bedrijf, en met een AI-model in plaats van regels, moet je meten in een pilot.
 
 **"Hoeveel tijd bespaart dit?"** Dat weet niemand vooraf. Het dashboard rekent met een aanname die je zelf kunt aanpassen. In een pilot meet je eerst hoe lang het nu duurt en daarna hoe lang het met concepten duurt.
 

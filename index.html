@@ -134,6 +134,16 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
 .uitleg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .uitleg-grid ul { margin: 0; padding-left: 18px; }
 .uitleg-grid li { margin-bottom: 6px; }
+.chip.onzeker { background: #fff; color: #8a4b00; border: 1px solid #d99a3d; }
+.twijfel { background: #fff7e8; border: 1px solid #e5b96a; color: #6b3d00; border-radius: 6px; padding: 7px 10px; margin-top: 8px; font-size: 13px; font-weight: 600; }
+.vergelijk { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.vergelijk summary { cursor: pointer; font-weight: 600; color: var(--brand-dark); }
+.vergelijk .voorbeeldtekst { background: var(--surface-2); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+table.kwaliteit { border-collapse: collapse; width: 100%; margin: 10px 0; }
+table.kwaliteit th, table.kwaliteit td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.kwaliteit thead th { font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .5px; }
+table.kwaliteit tbody th small { display: block; font-weight: 400; color: var(--ink-2); }
+table.kwaliteit td { font-variant-numeric: tabular-nums; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #15202b; color: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 80vw; z-index: 10; }
 .toast.zichtbaar { opacity: 1; }
 .fout { max-width: 640px; margin: 60px auto; background: #fff; border: 1px solid #e3a5a5; border-radius: 10px; padding: 20px; }
@@ -216,12 +226,14 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
           <li><b>Lokaal:</b> alles draait in deze browser. Er gaat geen data naar internet. Je keuzes worden alleen in deze browser bewaard.</li>
         </ul>
       </div>
+      <div class="kaart" id="kwaliteit" style="grid-column: 1 / -1"></div>
     </div>
   </div></div></section>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="data/voorbeeld-ai-antwoorden.js" charset="utf-8"></script>
 <script src="data/resultaten.js" charset="utf-8"></script>
 <script>
 (function () {
@@ -350,12 +362,69 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
         '<div class="item-tekst">' + esc(regel) + '</div>' +
         '<div class="chips"><span class="chip urg-' + esc(b.urgentie) + '">' + esc(URGENTIE[b.urgentie] || b.urgentie) + '</span>' +
         '<span class="chip">' + esc(CATEGORIE[b.categorie] || b.categorie) + '</span>' +
+        (b.onzeker ? '<span class="chip onzeker">Onzeker</span>' : '') +
         '<span class="chip">' + esc(KANAAL[b.kanaal] || b.kanaal) + '</span>' + statusChip + '</div></li>';
     }).join('');
     $('berichtenlijst').innerHTML = html || '<li class="leeg">Geen berichten met deze filters.</li>';
     var t = tellingen();
     $('lijstinfo').textContent = lijst.length + ' van ' + t.totaal + ' berichten getoond · ' + t.open + ' open';
     $('open-teller').textContent = t.open;
+  }
+
+  // Voorbeeldantwoord van een AI-model bij hetzelfde bericht (alleen ter vergelijking), of null.
+  function voorbeeldVoor(b) {
+    var set = window.KLANTCONTACT_VOORBEELD_AI;
+    if (!set || !set.berichten) { return null; }
+    for (var i = 0; i < set.berichten.length; i++) {
+      var v = set.berichten[i];
+      if (v.id === b.id && norm(v.tekst) === norm(b.tekst) && norm(v.concept)) { return v; }
+    }
+    return null;
+  }
+
+  // ---------- export: wat is er met elk concept gebeurd (voor meten in een pilot) ----------
+  function maakExportCsv() {
+    function cel(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+    var kop = ['id', 'kanaal', 'afzender', 'categorie', 'urgentie', 'status', 'concept_aangepast', 'gesimuleerde_beoordeling', 'tijdstip', 'definitieve_tekst'];
+    var rijen = berichten.map(function (b) {
+      var s = itemStaat(b.id);
+      var goed = s.status === 'goedgekeurd';
+      return [b.id, b.kanaal, b.afzender, b.categorie, b.urgentie, s.status, goed ? (s.bewerkt ? 'ja' : 'nee') : '',
+        s.gesimuleerd ? 'ja' : 'nee', s.tijd || '', goed ? (s.tekst != null ? s.tekst : b.concept) : ''].map(cel).join(';');
+    });
+    return '﻿' + kop.join(';') + '\r\n' + rijen.join('\r\n') + '\r\n';
+  }
+  function exporteer() {
+    var blob = new Blob([maakExportCsv()], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'beoordelingen-demo.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast('beoordelingen-demo.csv is opgeslagen in je downloadmap. Het bevat alleen fictieve demodata.');
+  }
+
+  // ---------- over deze demo: hoe vaak klopt de analyse ----------
+  function toonKwaliteit() {
+    var meta = DATA.meta || {};
+    var k = meta.kwaliteit;
+    var el = $('kwaliteit');
+    if (!k || (!k.demoset && !k.controleset)) { el.style.display = 'none'; return; }
+    function rij(naam, uitleg, s) {
+      if (!s || !s.totaal) { return ''; }
+      function c(n) { return n + ' van ' + s.totaal + ' (' + Math.round(100 * n / s.totaal) + '%)'; }
+      return '<tr><th>' + naam + '<small>' + uitleg + '</small></th><td>' + c(s.categorie) + '</td><td>' + c(s.urgentie) + '</td><td>' + c(s.naam) + '</td><td>' + c(s.ordernummer) + '</td></tr>';
+    }
+    var regels = meta.bron === 'regels';
+    el.innerHTML = '<h3>Hoe vaak klopt de analyse?</h3>' +
+      '<p>De uitkomst is vergeleken met labels die met de hand zijn gemaakt. Het getal is het aantal berichten waarbij de assistent hetzelfde vond.</p>' +
+      '<table class="kwaliteit"><thead><tr><th>Set</th><th>Categorie</th><th>Urgentie</th><th>Naam</th><th>Nummer</th></tr></thead><tbody>' +
+      rij('Demoset', regels ? 'De berichten in deze inbox. De vaste regels zijn hierop afgesteld, dus deze score is geflatteerd.' : 'De berichten in deze inbox.', k.demoset) +
+      rij('Controleset', 'Nieuwe berichten die pas zijn geschreven toen de vaste regels af waren. Dit is de eerlijkste graadmeter voor de vaste regels.', k.controleset) +
+      '</tbody></table>' +
+      '<p class="reden">Wat dit laat zien: vaste regels werken goed op berichten die lijken op de voorbeelden en zakken weg bij nieuwe formuleringen. Daarom controleert een mens elk bericht, en daarom is een AI-model dat de tekst begrijpt de logische volgende stap. De sets zijn klein, dus lees de percentages als een grove indicatie.</p>';
   }
 
   // ---------- inbox: detail ----------
@@ -369,6 +438,7 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
     var open = s.status === 'open';
     var conceptTekst = (s.tekst != null) ? s.tekst : b.concept;
     var geenAntwoord = !norm(b.concept);
+    var vb = voorbeeldVoor(b);
 
     var statusHtml = '';
     if (s.status === 'goedgekeurd') {
@@ -396,6 +466,7 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
           '<div class="analyse-rij"><dt>Naam</dt><dd>' + veld(g.naam) + '</dd></div>' +
           '<div class="analyse-rij"><dt>Opdracht-/factuurnr.</dt><dd>' + veld(g.ordernummer) + '</dd></div>' +
           '<div class="analyse-rij"><dt>Genoemde datum</dt><dd>' + veld(g.datum) + '</dd></div></dl>' +
+          (b.onzeker ? '<div class="twijfel">De assistent twijfelt over de indeling. Controleer dit bericht extra goed.</div>' : '') +
           '<div class="actiebox"><b>Voorgestelde actie</b>' + esc(b.actie) + '</div>' +
           (b.reden ? '<p class="reden"><b>Waarom:</b> ' + esc(b.reden) + '</p>' : '') +
         '</div></div>' +
@@ -405,6 +476,10 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
         '<div class="concept-meta"><span id="wijzig-indicator"></span><span>Antwoord via ' + esc(KANAAL[b.kanaal] || b.kanaal) + '</span></div>' +
         '<div class="knoppen">' + knoppen + '</div>' +
         '<p class="simnote">Verzenden is gesimuleerd: bij goedkeuren wordt er niets verstuurd.</p>' +
+        (vb ? '<details class="vergelijk" id="vergelijk"><summary>Ter vergelijking: een antwoord geschreven door een AI-model (voorbeeld)</summary>' +
+          '<p class="simnote">Dit voorbeeld is vooraf door een AI-model (Claude) geschreven tijdens het bouwen van de demo. Het komt niet uit de pipeline. De live-modus, waarin de pipeline zelf een AI-model aanroept, is niet getest.</p>' +
+          '<div class="berichttekst voorbeeldtekst">' + esc(vb.concept) + '</div>' +
+          (open ? '<button class="knop klein" id="btn-neemover">Deze tekst overnemen in het concept</button>' : '') + '</details>' : '') +
       '</div></div></div>';
 
     var ta = $('concept');
@@ -421,6 +496,15 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
       });
       $('btn-goed').addEventListener('click', function () { beoordeel(b.id, 'goedgekeurd', ta.value); });
       $('btn-af').addEventListener('click', function () { beoordeel(b.id, 'afgewezen', ta.value); });
+      if ($('btn-neemover')) {
+        $('btn-neemover').addEventListener('click', function () {
+          ta.value = vb.concept;
+          staat.items[b.id] = { status: 'open', tekst: ta.value };
+          bewaarStaat();
+          indicator();
+          toast('Voorbeeldtekst overgenomen. Dit telt als een aangepast concept.');
+        });
+      }
       if ($('btn-herstel')) {
         $('btn-herstel').addEventListener('click', function () {
           delete staat.items[b.id];
@@ -476,7 +560,7 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
     $('dashboard').innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h2>Dashboard</h2>' +
       '<p class="intro">Gebaseerd op de ' + t.totaal + ' demoberichten en op wat er in deze sessie is beoordeeld.</p></div>' +
-      '<div class="balkje-acties"><button class="knop klein" id="btn-voorbeeld">Voorbeeldsessie laden (gesimuleerd)</button><button class="knop klein" id="btn-reset">Demo resetten</button></div></div>' +
+      '<div class="balkje-acties"><button class="knop klein" id="btn-voorbeeld">Voorbeeldsessie laden (gesimuleerd)</button><button class="knop klein" id="btn-export">Beoordelingen exporteren (CSV)</button><button class="knop klein" id="btn-reset">Demo resetten</button></div></div>' +
       (staat.voorbeeldsessie ? '<div class="waarschuwing">Let op: dit dashboard bevat gesimuleerde beoordelingen uit de voorbeeldsessie. Dit zijn geen echte resultaten.</div>' : '') +
       '<div class="tegels">' +
         '<div class="kaart tegel"><div class="getal">' + t.totaal + '</div><div class="label">Berichten in de inbox</div><div class="sub">e-mail, WhatsApp en contactformulier</div></div>' +
@@ -517,6 +601,7 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
     });
     $('btn-voorbeeld').addEventListener('click', laadVoorbeeldsessie);
     $('btn-reset').addEventListener('click', resetDemo);
+    $('btn-export').addEventListener('click', exporteer);
   }
   function laadVoorbeeldsessie() {
     staat.items = {};
@@ -571,6 +656,7 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
     var eerste = gefilterd();
     gekozenId = eerste.length ? eerste[0].id : null;
     allesVerversen();
+    toonKwaliteit();
     // index.html#dashboard of #uitleg opent direct dat onderdeel
     var hash = location.hash.replace('#', '');
     if (hash === 'dashboard' || hash === 'uitleg') { toonView(hash); }
@@ -589,6 +675,19 @@ textarea#concept[readonly] { background: var(--surface-2); color: var(--ink-2); 
       check('eerste bericht is urgentie hoog', vind(gekozenId).urgentie === 'hoog');
       var eersteId = gekozenId;
       check('detail toont concept', norm($('concept').value) === norm(vind(eersteId).concept));
+      if ((DATA.meta || {}).bron === 'regels') {
+        check('minstens een bericht is als onzeker gemarkeerd', document.querySelectorAll('#berichtenlijst .chip.onzeker').length >= 1);
+        check('kwaliteitstabel toont demoset en controleset', document.querySelectorAll('#kwaliteit tbody tr').length === 2);
+      }
+      if (window.KLANTCONTACT_VOORBEELD_AI) {
+        check('AI-voorbeeld ter vergelijking aanwezig', !!$('vergelijk') && !!$('btn-neemover'));
+        $('btn-neemover').click();
+        check('overnemen van AI-voorbeeld telt als aangepast', $('wijzig-indicator').textContent === 'Aangepast door medewerker');
+        $('btn-herstel').click();
+        check('herstellen zet het concept terug', norm($('concept').value) === norm(vind(eersteId).concept));
+      }
+      var exportRegels = maakExportCsv().replace(/\r\n$/, '').split('\r\n');
+      check('export heeft kopregel en 40 rijen', exportRegels.length === 41 && exportRegels[0].indexOf('id;kanaal') === 1, exportRegels.length);
       $('btn-goed').click();
       check('goedkeuren zonder wijziging', itemStaat(eersteId).status === 'goedgekeurd' && itemStaat(eersteId).bewerkt === false);
       check('springt naar volgend open bericht', gekozenId !== eersteId && itemStaat(gekozenId).status === 'open');

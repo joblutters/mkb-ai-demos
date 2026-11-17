@@ -1,11 +1,12 @@
-// Klantcontact-assistent - demodata (fictief). Alles na het =-teken is geldige JSON.
-window.KLANTCONTACT_DATA = {
+// Voorbeeldantwoorden (fictief), vooraf geschreven door een AI-model (Claude) tijdens het bouwen van de demo.
+// NIET gemaakt door de pipeline. De pagina toont ze alleen ter vergelijking. Alles na het =-teken is geldige JSON.
+window.KLANTCONTACT_VOORBEELD_AI = {
 "meta": {
   "bedrijf": "Zuiderkroon Installatietechniek",
   "plaats": "Markhoven (fictief dorp bij Breda)",
   "modus": "demo",
   "bron": "handgeschreven",
-  "bron_label": "Voorbeeldset, vooraf met de hand geschreven (fase 1)",
+  "bron_label": "Vooraf geschreven door een AI-model (Claude) tijdens het bouwen; niet door de pipeline",
   "gegenereerd_op": "2026-11-17T07:30"
 },
 "berichten": [

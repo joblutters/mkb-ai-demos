@@ -14,6 +14,7 @@ Handig tijdens een demo:
 - `index.html#dashboard` opent meteen het dashboard.
 - De knop **Demo resetten** (op het dashboard) zet alle berichten terug op open.
 - De knop **Voorbeeldsessie laden (gesimuleerd)** vult het dashboard met nagespeelde beoordelingen. Er verschijnt dan een gele waarschuwing.
+- De knop **Beoordelingen exporteren (CSV)** slaat op wat er met elk concept is gebeurd. Zo'n bestand is in een pilot de basis voor de meting.
 
 ## Wat is echt en wat is gesimuleerd
 
@@ -21,7 +22,9 @@ Handig tijdens een demo:
 |---|---|
 | Bedrijf, klanten, berichten, nummers | **Verzonnen.** Geen echte bedrijven, personen of klantdata. |
 | Categorie, urgentie, gegevens, actie, concept | **Vooraf gegenereerd** door de pipeline in deze map, met vaste regels en tekstblokken. In de standaardstand komt er **geen AI-model** aan te pas. De pagina zelf roept nooit een AI aan. |
-| Bewerken, goedkeuren, afwijzen | **Werkt echt**, in je browser. |
+| "Ter vergelijking: een antwoord geschreven door een AI-model" | **Voorbeeld.** Deze antwoorden zijn vooraf door een AI-model (Claude) geschreven tijdens het bouwen van de demo. Ze komen niet uit de pipeline. |
+| "Hoe vaak klopt de analyse?" (tabblad Over deze demo) | **Echt gemeten** door de pipeline, tegen labels die met de hand zijn gemaakt. De sets zijn klein (40 en 12 berichten). |
+| Bewerken, goedkeuren, afwijzen, exporteren | **Werkt echt**, in je browser. |
 | Verzenden | **Gesimuleerd.** Er wordt nooit iets verstuurd; alleen de status verandert. |
 | Dashboardcijfers | **Echt gerekend** op basis van wat jij in de sessie klikt. De voorbeeldsessie is nagespeeld en heeft een waarschuwing. |
 | Geschatte tijdwinst | **Een rekensom met een aanname** (minuten per bericht, zelf aan te passen). Geen meting. |
@@ -34,8 +37,10 @@ Handig tijdens een demo:
 index.html              de demo-pagina (opmaak en logica in één bestand)
 data/berichten.csv      de 40 klantberichten (invoer; opent in Excel)
 data/resultaten.js      de resultaten die de pagina laadt (uitvoer van de pipeline)
-data/handlabels.csv     met de hand gemaakte labels, om de regels te controleren
-data/archief/           de handgeschreven set uit de eerste bouwfase
+data/handlabels.csv     met de hand gemaakte labels bij die 40 berichten
+data/controle_berichten.csv   12 nieuwe berichten waarop de regels nooit zijn afgesteld
+data/controle_labels.csv      de labels bij die 12 berichten
+data/voorbeeld-ai-antwoorden.js   vooraf door een AI-model geschreven antwoorden, alleen ter vergelijking
 pipeline/               Python-code die berichten.csv omzet naar resultaten.js
 pipeline/tests/         automatische tests
 docs/UITLEG.md          hoe elk onderdeel werkt, in gewone taal
@@ -60,6 +65,15 @@ Kijken hoe vaak de regels het eens zijn met de handlabels:
 ```powershell
 py -m pipeline --evaluate
 ```
+
+Dit geeft twee uitkomsten. De **demoset** zijn de 40 berichten waarop de regels zijn afgesteld; die score is dus geflatteerd. De **controleset** zijn 12 berichten die pas zijn geschreven toen de regels af waren; de regels zijn daarna niet meer aangepast. Stand bij oplevering:
+
+| Set | Categorie | Urgentie | Naam | Nummer |
+|---|---|---|---|---|
+| Demoset (40) | 40 goed | 38 goed | 40 goed | 40 goed |
+| Controleset (12) | 7 goed | 6 goed | 11 goed | 12 goed |
+
+Dezelfde cijfers staan in de demo op het tabblad **Over deze demo**.
 
 De tests draaien (werkt zonder API-sleutel en zonder internet):
 
@@ -87,7 +101,8 @@ Let op:
 
 ## Beperkingen
 
-- De vaste regels zijn afgesteld op deze 40 berichten. Op andere berichten zullen ze vaker fout zitten.
+- De vaste regels zijn afgesteld op deze 40 berichten. Op nieuwe berichten zitten ze veel vaker fout: op de controleset klopt de categorie bij 7 van de 12 en de urgentie bij 6 van de 12.
+- De controleset is klein en door dezelfde maker geschreven als de regels. Het is een eerste indicatie, geen bewijs.
 - De regels kunnen een inhoudelijke vraag niet beantwoorden; het concept is dan alleen een ontvangstbevestiging.
 - Namen herkennen werkt met eenvoudige patronen en gaat bij ongewone schrijfwijzen mis.
 - Je keuzes worden bewaard in de browser waarin je de demo opent. Een andere browser of laptop begint leeg.

@@ -97,6 +97,34 @@ class CommandLineTests(TempDirTestCase):
         self.assertFalse(output.exists())
 
 
+class ControlSetTests(TempDirTestCase):
+    """The control set: messages the rules were never tuned on."""
+
+    def test_control_set_is_complete_and_labelled(self):
+        messages = storage.read_messages(config.CONTROL_INPUT)
+        labels = storage.read_labels(config.CONTROL_LABELS)
+        self.assertEqual(len(messages), 12)
+        self.assertEqual({message["id"] for message in messages}, set(labels))
+        for label in labels.values():
+            self.assertIn(label["categorie"], config.CATEGORIES)
+            self.assertIn(label["urgentie"], config.URGENCIES)
+
+    def test_control_ids_do_not_overlap_with_demo_set(self):
+        demo_ids = {message["id"] for message in storage.read_messages(config.DEFAULT_INPUT)}
+        control_ids = {message["id"] for message in storage.read_messages(config.CONTROL_INPUT)}
+        self.assertFalse(demo_ids & control_ids)
+
+    def test_quality_scores_are_written_to_the_results_file(self):
+        output = self.tmp / "resultaten.js"
+        main(["--output", str(output)], log=lambda line: None)
+        scores = storage.read_results(output)["meta"]["kwaliteit"]
+        self.assertEqual(scores["demoset"]["totaal"], 40)
+        self.assertEqual(scores["controleset"]["totaal"], 12)
+        for name in ("demoset", "controleset"):
+            for field in ("categorie", "urgentie", "naam", "ordernummer"):
+                self.assertTrue(0 <= scores[name][field] <= scores[name]["totaal"])
+
+
 class EvaluateTests(unittest.TestCase):
     def test_counts_correct_and_wrong(self):
         results = [

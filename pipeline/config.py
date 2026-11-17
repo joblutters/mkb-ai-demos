@@ -6,6 +6,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = PROJECT_ROOT / "data" / "berichten.csv"
 DEFAULT_OUTPUT = PROJECT_ROOT / "data" / "resultaten.js"
 DEFAULT_LABELS = PROJECT_ROOT / "data" / "handlabels.csv"
+# Control set: messages written AFTER the rules were finished. The rules were never tuned on them.
+CONTROL_INPUT = PROJECT_ROOT / "data" / "controle_berichten.csv"
+CONTROL_LABELS = PROJECT_ROOT / "data" / "controle_labels.csv"
 
 # The company is fictional. These texts end up in the Dutch draft replies.
 COMPANY_NAME = "Zuiderkroon Installatietechniek"

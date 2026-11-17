@@ -50,6 +50,8 @@ CATEGORY_KEYWORDS = {
 TIE_BREAK_ORDER = ("klacht", "storing", "factuur", "afspraak", "offerte", "contract", "vraag", "overig")
 # A second category is reported as "also about" when it scores at least this much.
 SECOND_TOPIC_MIN_SCORE = 3
+# The result is flagged as uncertain when the best category leads by this many points or fewer.
+UNCERTAIN_MARGIN = 1
 
 SAFETY_KEYWORDS = ("gaslucht", "ruik gas", "gas ruik", "koolmonoxide", "brandlucht")
 HIGH_ANY = ("spoed", "zo snel mogelijk", "z.s.m", "vandaag nog", "wateroverlast")
@@ -116,18 +118,19 @@ def score_categories(message):
 def classify(message):
     """Pick the best category.
 
-    Returns (category, matched_keywords, second_category_or_None).
+    Returns (category, matched_keywords, second_category_or_None, uncertain).
     Without any keyword match: 'vraag' if the text contains a question mark, else 'overig'.
+    `uncertain` is True when nothing matched or when the runner-up is almost as strong.
     """
     scores = score_categories(message)
     ranked = sorted(TIE_BREAK_ORDER, key=lambda cat: (-scores[cat][0], TIE_BREAK_ORDER.index(cat)))
-    best = ranked[0]
+    best, runner_up = ranked[0], ranked[1]
     if scores[best][0] == 0:
         fallback = "vraag" if "?" in message.get("tekst", "") else "overig"
-        return fallback, [], None
-    second = ranked[1]
-    second = second if scores[second][0] >= SECOND_TOPIC_MIN_SCORE else None
-    return best, scores[best][1], second
+        return fallback, [], None, True
+    uncertain = scores[best][0] - scores[runner_up][0] <= UNCERTAIN_MARGIN
+    second = runner_up if scores[runner_up][0] >= SECOND_TOPIC_MIN_SCORE else None
+    return best, scores[best][1], second, uncertain
 
 
 def urgency(message, category):
@@ -202,7 +205,7 @@ def extract_name(message):
 
 def analyse(message):
     """Run all rules on one message and return the analysis (without action and reply)."""
-    category, category_hits, second = classify(message)
+    category, category_hits, second, uncertain = classify(message)
     level, urgency_hits = urgency(message, category)
     if category_hits:
         reason = "Categorie op basis van: " + ", ".join(f"'{word}'" for word in category_hits) + "."
@@ -212,9 +215,12 @@ def analyse(message):
         reason += f" Urgentie {level} door: " + ", ".join(f"'{word}'" for word in urgency_hits) + "."
     else:
         reason += f" Urgentie {level}: standaard voor deze categorie."
+    if uncertain and category_hits:
+        reason += " Onzeker: een andere categorie scoort bijna even hoog."
     return {
         "categorie": category,
         "urgentie": level,
+        "onzeker": uncertain,
         "gegevens": {
             "naam": extract_name(message),
             "ordernummer": extract_order_number(message),

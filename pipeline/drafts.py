@@ -84,6 +84,9 @@ LEAK_KEYWORDS = ("lekt", "lekkage", "wateroverlast")
 NO_HEAT_KEYWORDS = ("geen verwarming", "geen warm water", "uitgevallen", "foutcode")
 # "Twee vragen: 1) ... 2) ..." or a text with two or more question marks after a numbered list.
 SEVERAL_QUESTIONS = re.compile(r"\b(?:twee|drie|paar|aantal) vragen\b|\b2\)")
+TAP_ALREADY_CLOSED = re.compile(r"kraan (?:is |staat )?(?:al )?dicht")
+# The customer tried to call and did not get through.
+UNREACHABLE_KEYWORDS = ("voicemail", "geen gehoor", "niet bereikbaar", "krijg niemand te pakken")
 
 
 def reference_label(order_number):
@@ -126,7 +129,13 @@ def _malfunction(text, level, order_number):
     if any(word in text for word in SAFETY_KEYWORDS):
         return SAFETY_ACTION, SAFETY_REPLY
     if any(word in text for word in LEAK_KEYWORDS):
-        opening = "Wat vervelend, zo'n lekkage. Draai als dat kan de kraan dicht en vang het water op."
+        # Do not tell customers to do what they already did.
+        if TAP_ALREADY_CLOSED.search(text):
+            opening = "Wat vervelend, zo'n lekkage. Goed dat de kraan al dicht is."
+        elif any(word in text for word in ("emmer", "bakje")):
+            opening = "Wat vervelend, zo'n lekkage. Goed dat het water wordt opgevangen. Draai als dat kan ook de kraan dicht."
+        else:
+            opening = "Wat vervelend, zo'n lekkage. Draai als dat kan de kraan dicht en vang het water op."
     elif any(word in text for word in NO_HEAT_KEYWORDS):
         opening = "Wat vervelend dat {u} zonder verwarming of warm water zit."
     else:
@@ -171,6 +180,10 @@ def build(message, analysis):
     else:
         action, body = next((block[1], block[2]) for block in BLOCKS[category]
                             if not block[0] or any(word in text for word in block[0]))
+
+    if body and any(word in text for word in UNREACHABLE_KEYWORDS):
+        action = "Klant kon ons telefonisch niet bereiken: nu terugbellen. " + action
+        body = "Excuses dat we telefonisch niet bereikbaar waren. " + body
 
     formal = _is_formal(name, channel)
     action = _fill(action, formal, order_number)

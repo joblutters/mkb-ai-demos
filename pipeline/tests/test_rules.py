@@ -40,8 +40,13 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(self.category("Tot ziens."), "overig")
 
     def test_second_topic_is_reported(self):
-        _, _, second = rules.classify(msg("De factuur klopt niet en ik wil het onderhoudscontract opzeggen."))
+        _, _, second, _ = rules.classify(msg("De factuur klopt niet en ik wil het onderhoudscontract opzeggen."))
         self.assertIn(second, ("factuur", "contract"))
+
+    def test_uncertain_when_no_keywords_or_close_call(self):
+        self.assertTrue(rules.classify(msg("Kunnen jullie mij even bellen?"))[3])
+        self.assertTrue(rules.classify(msg("Deze factuur is belachelijk."))[3])
+        self.assertFalse(rules.classify(msg("De ketel geeft een foutcode en we hebben geen warm water."))[3])
 
 
 class UrgencyTests(unittest.TestCase):
@@ -132,6 +137,18 @@ class DraftTests(unittest.TestCase):
     def test_order_number_is_used_in_action(self):
         result = analyse_with_rules(msg("Factuur F2026-1187 klopt niet.", sender="Peter Jansen", channel="email"))
         self.assertIn("factuur F2026-1187", result["actie"])
+
+    def test_reply_does_not_repeat_what_the_customer_already_did(self):
+        closed = analyse_with_rules(msg("Er is een lekkage in de kelder. Hoofdkraan is dicht.", channel="email"))
+        self.assertIn("Goed dat de kraan al dicht is", closed["concept"])
+        self.assertNotIn("Draai als dat kan", closed["concept"])
+        plain = analyse_with_rules(msg("Er is een lekkage in de kelder.", channel="email"))
+        self.assertIn("Draai als dat kan de kraan dicht", plain["concept"])
+
+    def test_unreachable_by_phone_gets_apology_and_call_back_action(self):
+        result = analyse_with_rules(msg("De ketel lekt. Ik krijg steeds de voicemail.", channel="email"))
+        self.assertIn("Excuses dat we telefonisch niet bereikbaar waren", result["concept"])
+        self.assertTrue(result["actie"].startswith("Klant kon ons telefonisch niet bereiken: nu terugbellen."))
 
     def test_anonymous_price_question_asks_for_details(self):
         result = analyse_with_rules(msg("wat kost een nieuwe ketel?"))
