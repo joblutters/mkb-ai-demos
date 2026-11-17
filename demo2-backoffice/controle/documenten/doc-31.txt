@@ -1,0 +1,17 @@
+Zuidwest Sanitair Import (fictief)
+Postbus 88, Markhoven
+
+Factuur
+Factuurnummer   ZS-88310
+Factuurdatum    16-11-2026
+Ordernummer     PO-2626
+
+Omschrijving                       Aantal   Prijs      Totaal
+Wastafelmengkraan chroom              2     98,00     196,00
+Sifon messing                         4     54,00     216,00
+
+Totaal excl. BTW                              EUR 412,00
+BTW 21%                                       EUR  86,52
+Totaal incl. BTW                              EUR 498,52
+
+Rekeningnummer: NL00 FICT 0000 0002 02

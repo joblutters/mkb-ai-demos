@@ -13,6 +13,14 @@
     "gevonden": 16,
     "gemist": 0,
     "vals_alarm": 0
+   },
+   "controleset": {
+    "totaal": 8,
+    "type_goed": 6,
+    "verwacht": 3,
+    "gevonden": 3,
+    "gemist": 0,
+    "vals_alarm": 5
    }
   }
  },

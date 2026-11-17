@@ -1,0 +1,9 @@
+id;type;verwachte_meldingen
+D31;inkoopfactuur;
+D32;inkoopfactuur;
+D33;orderformulier;
+D34;afspraakverzoek;
+D35;inkoopfactuur;iban_wijkt_af inkooporder_ontbreekt
+D36;orderformulier;
+D37;afspraakverzoek;
+D38;onbekend;type_onbekend
