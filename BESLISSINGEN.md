@@ -30,3 +30,27 @@ Punten met **[NAKIJKEN]** zijn keuzes waar jij als eigenaar van de demo iets van
 10. **Ingebouwde zelftest via `index.html?zelftest=1`.** Die speelt goedkeuren, aanpassen, afwijzen, filteren en het dashboard na en toont de uitslag onderaan. Zo kon ik de pagina in een headless browser controleren, en kun jij het na een wijziging ook. De zelftest raakt je opgeslagen demo niet aan.
 
 11. **Git: lokaal, branch `main`, met jouw bestaande git-naam.** Geen remote, geen push.
+
+## Fase 2: de pipeline
+
+12. **De pagina toont nu de uitvoer van de regelgebaseerde pipeline, niet meer de handgeschreven set uit fase 1.**
+    Reden: zo is alles wat je laat zien na te maken met één commando (`py -m pipeline`) en eerlijk uit te leggen. Een test controleert dat `data/resultaten.js` precies is wat de pipeline maakt.
+    Nadeel: de concepten zijn vaste tekstblokken en dus algemener dan de handgeschreven antwoorden.
+    De handgeschreven set staat nog in `data/archief/resultaten-fase1-handgeschreven.js`.
+    **[NAKIJKEN]** Wil je in een demo liever de handgeschreven antwoorden tonen? Kopieer dat bestand dan over `data/resultaten.js`. Zeg er dan wel bij dat die antwoorden vooraf door een AI-model (Claude) zijn geschreven tijdens het bouwen, en niet door de pipeline. De test `test_results_file_matches_rule_based_output` wordt dan overgeslagen.
+
+13. **De handgeschreven analyses uit fase 1 zijn hergebruikt als handlabels** (`data/handlabels.csv`). Met `py -m pipeline --evaluate` zie je hoe vaak de vaste regels het met die labels eens zijn. Let op: de regels zijn afgesteld op dezelfde 40 berichten, dus die score zegt weinig over nieuwe berichten.
+
+14. **Regels = trefwoorden met gewichten.** Elke categorie heeft een lijst trefwoorden; de categorie met de hoogste score wint. Simpel, uitlegbaar, en bij elk resultaat staat welke trefwoorden de doorslag gaven ("Waarom"). Het is bewust geen slim taalmodel: het laat zien wat er zonder AI kan, en waar het ophoudt (bijvoorbeeld inhoudelijke vragen beantwoorden).
+
+15. **CSV met puntkomma's en BOM.** Dan opent `data/berichten.csv` netjes in een Nederlandse Excel. De pipeline leest ook komma-gescheiden bestanden.
+
+16. **Live-modus alleen met `--live` én een ingestelde `ANTHROPIC_API_KEY`.** Een sleutel die toevallig op de laptop staat is dus niet genoeg om klantberichten naar een API te sturen: je moet er bewust om vragen. Zonder sleutel valt `--live` terug op de vaste regels en zegt dat erbij.
+
+17. **Live-modus gebruikt standaard het model `claude-opus-5-5`.** Dat is de standaardaanbeveling in de Claude API-documentatie die ik heb geraadpleegd. **[NAKIJKEN]** Voor 40 korte berichten is een goedkoper model waarschijnlijk ook goed genoeg; je kiest een ander model met `--model` of de omgevingsvariabele `KLANTCONTACT_MODEL`. Kijk naar de actuele prijzen voordat je het draait.
+
+18. **Live-modus is niet getest tegen de echte API.** Er was geen sleutel. De tests gebruiken een nagemaakt antwoord. Of de echte API het verzoek accepteert, weet je pas na een eerste run met een sleutel.
+
+19. **Als één bericht in live-modus mislukt, vallen we voor dat bericht terug op de vaste regels.** Zo is er altijd een compleet resultatenbestand. Bij elk resultaat staat in het veld `bron` of het van "regels" of "claude" komt.
+
+20. **Code en commentaar in het Engels, meldingen op het scherm in het Nederlands.** Jij vroeg om Engelse code; de meldingen lees jij (en straks misschien een klant), dus die zijn Nederlands.
