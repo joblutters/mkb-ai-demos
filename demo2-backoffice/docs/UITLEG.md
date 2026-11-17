@@ -31,7 +31,10 @@ Bij een document zie je vier blokken:
 
 **Knoppen.**
 
-- *Goedkeuren en boeken*: zet de status op goedgekeurd. Er wordt **niets geboekt**: er is geen koppeling met een pakket. Heeft het document een conflict of ontbrekend gegeven, dan moet je eerst het vinkje "Ik heb de meldingen gecontroleerd" zetten.
+- *Goedkeuren en boeken*: zet de status op goedgekeurd. Er wordt **niets geboekt**: er is geen koppeling met een pakket. De knop is geblokkeerd zolang:
+  - het document een conflict of ontbrekend gegeven heeft en het vinkje "Ik heb de meldingen gecontroleerd" niet staat;
+  - je een bedrag hebt getypt dat niet als 1234,56 is geschreven, of een datum die niet als dd-mm-jjjj is geschreven (rode rand);
+  - het soort document niet is herkend en er dus geen boekingsregel is.
 - *Afwijzen*: het voorstel wordt niet gebruikt. Denk aan een dubbele factuur of een factuur met een verdacht IBAN.
 - *Voorstel herstellen*: zet de oorspronkelijke waarden terug.
 - *Heropenen*: maakt een afgehandeld document weer open.
@@ -49,7 +52,7 @@ Daaronder grafieken met het aantal documenten per soort, het aantal meldingen pe
 
 **De rekensom voor tijdwinst.** Drie getallen die je zelf kunt aanpassen: zelf overtypen en controleren (5 minuten), een voorstel controleren (1,5 minuut), extra bij corrigeren (2 minuten). Ongewijzigd goedgekeurd levert 5 − 1,5 = 3,5 minuut op, gecorrigeerd 5 − 1,5 − 2 = 1,5 minuut. Afgewezen en open documenten tellen niet mee. **Dit is een aanname, geen meting.**
 
-**Export.** "Goedgekeurde regels exporteren (CSV)" maakt een bestand met één regel per goedgekeurd document, met de gecorrigeerde waarden. Puntkomma's als scheidingsteken, zodat het opent in een Nederlandse Excel. Dit is de stap die in het echt naar het boekhoudpakket zou gaan.
+**Export.** "Goedgekeurde regels exporteren (CSV)" maakt een bestand met één regel per goedgekeurd document, met de gecorrigeerde waarden. Puntkomma's als scheidingsteken, zodat het opent in een Nederlandse Excel. Dit is de stap die in het echt naar het boekhoudpakket zou gaan. De laatste kolommen zijn een spoor voor controle achteraf: welke meldingen het document had, of de medewerker het vinkje heeft gezet, en hoe laat het is goedgekeurd.
 
 **Over deze demo.** Wat echt is en wat is nagespeeld, plus de tabel "Hoe vaak klopt de assistent?".
 

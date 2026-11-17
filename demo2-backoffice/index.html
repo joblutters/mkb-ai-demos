@@ -137,11 +137,31 @@ table.kwaliteit th, table.kwaliteit td { text-align: left; padding: 7px 10px; bo
 table.kwaliteit thead th { font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .5px; }
 table.kwaliteit tbody th small { display: block; font-weight: 400; color: var(--ink-2); }
 .toelichting { color: var(--ink-2); font-size: 13px; }
+.tabelrol { overflow-x: auto; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #15202b; color: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 80vw; z-index: 10; }
 .toast.zichtbaar { opacity: 1; }
 .fout { max-width: 640px; margin: 60px auto; background: #fff; border: 1px solid #e3a5a5; border-radius: 10px; padding: 20px; }
 #zelftest-uitslag { margin: 16px; padding: 12px; background: #fff; border: 1px solid var(--line); white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12px; }
+.boekform input.ongeldig { border-color: #c62828; background: #fdecec; }
+.invoerfout { color: var(--conflict-ink); font-size: 12.5px; font-weight: 600; margin: 4px 0 8px; }
+.blokkade { color: var(--ink-2); font-size: 12.5px; margin-top: 8px; }
 @media (max-width: 1100px) { .detail-grid, .twee, .uitleg-grid { grid-template-columns: 1fr; } .tegels { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 800px) {
+  .top { height: auto; flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+  .tabs, .demo-label { margin-left: 0; }
+  .demo-label { text-align: left; }
+  #view-werkbak.actief { display: block; overflow-y: auto; }
+  .lijstkolom { max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .detail { overflow: visible; padding: 14px 12px 20px; }
+  .detail-kop { flex-direction: column; gap: 6px; }
+  .tegels, .boekform, .legenda, .detail-grid, .twee, .uitleg-grid { grid-template-columns: minmax(0, 1fr); }
+  .filterrij { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .filterrij select { min-width: 0; }
+  .filterrij select:last-child { grid-column: 1 / -1; }
+  .veldrij { grid-template-columns: 120px 1fr; }
+  .balkrij { grid-template-columns: 110px 1fr 30px; }
+  .pagina { padding: 14px 12px 24px; }
+}
 </style>
 </head>
 <body>
@@ -3132,6 +3152,23 @@ window.BACKOFFICE_DATA = {
   var OPSLAG_SLEUTEL = 'backoffice-demo-v1';
   var STANDAARD_AANNAME = { handmatig: 5, controleren: 1.5, corrigeren: 2 };
   var BREDE_VELDEN = { omschrijving: 1, adres: 1 };
+  var BEDRAG_VELDEN = { bedrag_excl: 1, btw_bedrag: 1, bedrag_incl: 1 };
+  var DATUM_VELDEN = { datum: 1, uitvoerdatum: 1 };
+
+  // Controle op wat de medewerker intypt: een leeg veld mag (dat is een melding), een onleesbaar bedrag of datum niet.
+  function geldigeDatum(w) {
+    var m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(w);
+    if (!m) { return false; }
+    var d = new Date(+m[3], +m[2] - 1, +m[1]);
+    return d.getFullYear() === +m[3] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[1];
+  }
+  function veldFout(sleutel, waarde) {
+    var w = String(waarde == null ? '' : waarde).trim();
+    if (!w) { return ''; }
+    if (BEDRAG_VELDEN[sleutel] && !/^-?\d+(,\d{1,2})?$/.test(w)) { return 'Bedrag schrijven als 1234,56'; }
+    if (DATUM_VELDEN[sleutel] && !geldigeDatum(w)) { return 'Datum schrijven als dd-mm-jjjj'; }
+    return '';
+  }
 
   var docs = DATA.documenten;
   var zelftest = /[?&]zelftest=1/.test(location.search);
@@ -3198,11 +3235,11 @@ window.BACKOFFICE_DATA = {
 
   // ---------- tellingen ----------
   function tellingen() {
-    var t = { totaal: docs.length, open: 0, ongewijzigd: 0, aangepast: 0, afgewezen: 0, afwijkingen: 0, aandachtspunten: 0, docsMetMelding: 0, afwijkingenAfgehandeld: 0 };
+    var t = { totaal: docs.length, open: 0, ongewijzigd: 0, aangepast: 0, afgewezen: 0, afwijkingen: 0, aandachtspunten: 0, docsMetAfwijking: 0, afwijkingenAfgehandeld: 0 };
     docs.forEach(function (d) {
       var s = itemStaat(d.id), m = telMeldingen(d);
       t.afwijkingen += m.blokkerend; t.aandachtspunten += m.let_op;
-      if (d.meldingen.length) { t.docsMetMelding++; }
+      if (m.blokkerend) { t.docsMetAfwijking++; }
       if (s.status === 'goedgekeurd') { if (s.bewerkt) { t.aangepast++; } else { t.ongewijzigd++; } }
       else if (s.status === 'afgewezen') { t.afgewezen++; }
       else { t.open++; }
@@ -3295,8 +3332,9 @@ window.BACKOFFICE_DATA = {
         '<div class="kaart"><h3>Meldingen</h3>' + meldingenHtml + '</div>' +
         '<div class="kaart"><h3>Voorgestelde boekingsregel</h3>' + statusHtml +
           (d.boeking.length ? '<div class="boekform" id="boekform">' + formHtml + '</div>' : '<p class="toelichting">Geen voorstel: het soort document is niet herkend.</p>') +
-          '<div class="boek-meta" id="wijzig-indicator"></div>' + controleHtml +
+          '<div class="boek-meta" id="wijzig-indicator"></div><div class="invoerfout" id="invoerfout" hidden></div>' + controleHtml +
           '<div class="knoppen">' + knoppen + '</div>' +
+          (open && !d.boeking.length ? '<p class="blokkade">Goedkeuren kan niet: er is geen boekingsregel. Verwerk dit document handmatig en wijs het voorstel af.</p>' : '') +
           '<p class="simnote">Boeken is gesimuleerd: bij goedkeuren wordt er niets in een boekhoud- of planningspakket gezet.</p>' +
         '</div></div></div>';
 
@@ -3306,12 +3344,20 @@ window.BACKOFFICE_DATA = {
       return o;
     }
     function bijwerken() {
-      var nu = gelezen();
+      var nu = gelezen(), fouten = [];
       Array.prototype.forEach.call(el.querySelectorAll('#boekform input'), function (inp) {
-        inp.classList.toggle('gewijzigd', norm(inp.value) !== norm(v[inp.getAttribute('data-sleutel')]));
+        var sleutel = inp.getAttribute('data-sleutel'), fout = open ? veldFout(sleutel, inp.value) : '';
+        inp.classList.toggle('gewijzigd', norm(inp.value) !== norm(v[sleutel]));
+        inp.classList.toggle('ongeldig', !!fout);
+        inp.title = fout;
+        if (fout) { fouten.push(inp.parentNode.firstChild.textContent + ': ' + fout); }
       });
       $('wijzig-indicator').innerHTML = open ? (isBewerkt(d, nu) ? '<span class="gewijzigd">Gecorrigeerd door medewerker</span>' : 'Ongewijzigd voorstel') : '';
-      if (open) { $('btn-goed').disabled = !!m.blokkerend && !($('chk-controle') && $('chk-controle').checked); }
+      $('invoerfout').hidden = !fouten.length;
+      $('invoerfout').textContent = fouten.join(' · ');
+      if (open) {
+        $('btn-goed').disabled = !d.boeking.length || fouten.length > 0 || (!!m.blokkerend && !($('chk-controle') && $('chk-controle').checked));
+      }
     }
     function onthoud() {
       staat.items[d.id] = { status: 'open', waarden: gelezen(), gecontroleerd: !!($('chk-controle') && $('chk-controle').checked) };
@@ -3334,7 +3380,8 @@ window.BACKOFFICE_DATA = {
   }
   function beoordeel(d, status, w) {
     var bewerkt = status === 'goedgekeurd' && isBewerkt(d, w);
-    staat.items[d.id] = { status: status, bewerkt: bewerkt, waarden: w, tijd: nuTijd() };
+    var gecontroleerd = !!($('chk-controle') && $('chk-controle').checked);
+    staat.items[d.id] = { status: status, bewerkt: bewerkt, waarden: w, tijd: nuTijd(), gecontroleerd: gecontroleerd };
     bewaarStaat();
     toast(status === 'goedgekeurd'
       ? 'Goedgekeurd' + (bewerkt ? ' (gecorrigeerd)' : '') + '. Boeken is gesimuleerd: er is niets in een pakket gezet.'
@@ -3349,11 +3396,14 @@ window.BACKOFFICE_DATA = {
   function goedgekeurde() { return docs.filter(function (d) { return itemStaat(d.id).status === 'goedgekeurd'; }); }
   function maakExportCsv() {
     function cel(x) { return '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"'; }
-    var kop = ['document', 'soort'].concat(EXPORT_KOLOMMEN).concat(['gecorrigeerd', 'gesimuleerde_beoordeling']);
+    // De laatste kolommen vormen een spoor voor de controle achteraf: welke meldingen er waren en of iemand ze heeft afgevinkt.
+    var kop = ['document', 'soort'].concat(EXPORT_KOLOMMEN).concat(['gecorrigeerd', 'meldingen', 'meldingen_gecontroleerd', 'goedgekeurd_om', 'gesimuleerde_beoordeling']);
     var rijen = goedgekeurde().map(function (d) {
-      var s = itemStaat(d.id), w = waarden(d);
+      var s = itemStaat(d.id), w = waarden(d), blok = telMeldingen(d).blokkerend;
+      var codes = d.meldingen.map(function (x) { return x.code; }).join(' ');
       return [d.id, d.type].concat(EXPORT_KOLOMMEN.map(function (k) { return w[k] == null ? '' : w[k]; }))
-        .concat([s.bewerkt ? 'ja' : 'nee', s.gesimuleerd ? 'ja' : 'nee']).map(cel).join(';');
+        .concat([s.bewerkt ? 'ja' : 'nee', codes, blok ? (s.gecontroleerd ? 'ja' : 'nee') : '', s.tijd || '', s.gesimuleerd ? 'ja' : 'nee'])
+        .map(cel).join(';');
     });
     return '﻿' + kop.join(';') + '\r\n' + rijen.join('\r\n') + (rijen.length ? '\r\n' : '');
   }
@@ -3391,7 +3441,7 @@ window.BACKOFFICE_DATA = {
       '<div class="tegels">' +
         '<div class="kaart tegel"><div class="getal">' + t.beoordeeld + ' <span>van ' + t.totaal + '</span></div><div class="label">Documenten afgehandeld</div><div class="sub">' + t.open + ' nog open</div></div>' +
         '<div class="kaart tegel"><div class="getal">' + (t.aandeelOngewijzigd === null ? '–' : t.aandeelOngewijzigd + '%') + '</div><div class="label">Goedgekeurd zonder wijziging</div><div class="sub">' + (t.beoordeeld ? t.ongewijzigd + ' van ' + t.beoordeeld + ' afgehandelde documenten' : 'nog niets afgehandeld') + '</div></div>' +
-        '<div class="kaart tegel"><div class="getal">' + t.afwijkingen + '</div><div class="label">Fouten en ontbrekende gegevens gevonden</div><div class="sub">in ' + t.docsMetMelding + ' van ' + t.totaal + ' documenten, plus ' + t.aandachtspunten + ' aandachtspunten. De foutdichtheid in deze demoset is bewust hoog.</div></div>' +
+        '<div class="kaart tegel"><div class="getal">' + t.afwijkingen + '</div><div class="label">Afwijkingen gesignaleerd</div><div class="sub">conflicten en ontbrekende gegevens in ' + t.docsMetAfwijking + ' van ' + t.totaal + ' documenten (bewust veel in deze demoset), plus ' + t.aandachtspunten + ' aandachtspunten. ' + t.afwijkingenAfgehandeld + ' zitten in al afgehandelde documenten. Of het echte fouten zijn, beslist de medewerker.</div></div>' +
         '<div class="kaart tegel"><div class="getal">' + getal(t.winstMin) + ' <span>min</span></div><div class="label">Geschatte tijdwinst</div><div class="sub">rekensom op basis van een aanname, geen meting</div></div>' +
       '</div>' +
       '<div class="twee">' +
@@ -3455,10 +3505,10 @@ window.BACKOFFICE_DATA = {
     }
     el.innerHTML = '<h3>Hoe vaak klopt de assistent?</h3>' +
       '<p>Vergeleken met labels die met de hand zijn gemaakt: welk soort document is het, en welke fouten horen gevonden te worden.</p>' +
-      '<table class="kwaliteit"><thead><tr><th>Set</th><th>Soort document goed</th><th>Fouten gevonden</th><th>Gemist</th><th>Vals alarm</th></tr></thead><tbody>' +
+      '<div class="tabelrol"><table class="kwaliteit"><thead><tr><th>Set</th><th>Soort document goed</th><th>Fouten gevonden</th><th>Gemist</th><th>Vals alarm</th></tr></thead><tbody>' +
       rij('Demoset', 'De documenten in deze demo. De vaste regels zijn hierop afgesteld en de fouten zijn er bewust in gezet, dus deze score is geflatteerd.', k.demoset) +
       rij('Controleset', 'Nieuwe documenten die pas zijn geschreven toen de vaste regels af waren. Dit is de eerlijkste graadmeter.', k.controleset) +
-      '</tbody></table>' +
+      '</tbody></table></div>' +
       '<p class="toelichting">' + (k.controleset ? 'De sets zijn klein, dus lees de cijfers als een grove indicatie.' : 'Er is geen controleset met nieuwe documenten. De score hierboven zegt daarom weinig over documenten met een andere opmaak.') + '</p>';
   }
 
@@ -3518,6 +3568,15 @@ window.BACKOFFICE_DATA = {
       $('btn-goed').click();
       check('goedkeuren na correctie', itemStaat(tweede.id).status === 'goedgekeurd' && itemStaat(tweede.id).bewerkt === true);
       var derde = vind(gekozenId);
+      var bedragVeld = document.querySelector('#boekform input[data-sleutel="bedrag_excl"]');
+      if (bedragVeld) {
+        var oud = bedragVeld.value;
+        bedragVeld.value = '12.5o'; $('boekform').dispatchEvent(new Event('input'));
+        if ($('chk-controle')) { $('chk-controle').checked = true; $('chk-controle').dispatchEvent(new Event('change')); }
+        check('onleesbaar bedrag blokkeert goedkeuren', $('btn-goed').disabled === true && !$('invoerfout').hidden);
+        bedragVeld.value = oud; $('boekform').dispatchEvent(new Event('input'));
+        check('na herstel van het bedrag kan goedkeuren weer', $('btn-goed').disabled === false);
+      }
       $('btn-af').click();
       check('afwijzen', itemStaat(derde.id).status === 'afgewezen');
       var t = tellingen();
@@ -3527,6 +3586,7 @@ window.BACKOFFICE_DATA = {
       var csv = maakExportCsv().replace(/\r\n$/, '').split('\r\n');
       check('export bevat kopregel en 2 goedgekeurde regels', csv.length === 3 && csv[0].indexOf('document;soort;datum') === 1, csv.length);
       check('export bevat de gecorrigeerde omschrijving', csv.join('\n').indexOf('(gecorrigeerd)') !== -1);
+      check('export legt meldingen en het vinkje vast', csv[0].indexOf('meldingen;meldingen_gecontroleerd') !== -1 && csv[1].indexOf('"' + eerste.meldingen[0].code + '";"ja"') !== -1, csv[1].slice(-60));
       check('afgewezen document staat niet in de export', csv.join('\n').indexOf('"' + derde.id + '"') === -1);
       toonView('dashboard');
       check('dashboard toont 4 tegels', document.querySelectorAll('#dashboard .tegel').length === 4);
@@ -3545,7 +3605,13 @@ window.BACKOFFICE_DATA = {
       t = tellingen();
       check('reset zet alles open', t.open === 25 && !staat.voorbeeldsessie);
       check('kwaliteitstabel aanwezig', document.querySelectorAll('#kwaliteit tbody tr').length >= 1);
-      toonView('werkbak');
+      // Een niet-herkend document (komt in de demoset niet voor) mag niet goedgekeurd worden.
+      docs.push({ id: 'ZT99', bestand: 'zelftest.txt', tekst: 'Zelftest', type: 'onbekend', type_label: 'Onbekend document', titel: 'Zelftestdocument',
+        velden: [], meldingen: [{ code: 'type_onbekend', soort: 'let_op', tekst: 'Zelftest', veld: null }], boeking: [], bron: 'regels' });
+      toonView('werkbak'); gekozenId = 'ZT99'; toonDetail();
+      check('onbekend document kan niet worden goedgekeurd', $('btn-goed').disabled === true && !!document.querySelector('#detail .blokkade'));
+      docs.pop();
+      gekozenId = gefilterd()[0].id; allesVerversen();
     } catch (e) {
       fouten++; regels.push('FOUT uitzondering: ' + e.message);
     }

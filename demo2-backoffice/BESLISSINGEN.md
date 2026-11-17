@@ -48,4 +48,16 @@ Demo 1 (de map erboven) is niet aangepast.
 
 ## Kritische review
 
-Zie de paragraaf "Review" verderop; die wordt aangevuld na de review.
+Bekeken als sceptische ondernemer en als recruiter die een implementatieconsultant zoekt. De vijf zwakste punten en wat ik eraan heb gedaan:
+
+19. **De tegel heette "Fouten gevonden", maar telt meldingen.** Een melding is een signaal, geen bewezen fout. Hernoemd naar "Afwijkingen gesignaleerd", met erbij hoeveel daarvan in al afgehandelde documenten zitten en dat de medewerker beslist of het een echte fout is. Jij vroeg om "errors caught"; ik vond deze eerlijkere naam beter. **[NAKIJKEN]** Wil je het anders noemen, dan staat de tekst in `index.html` bij `Afwijkingen gesignaleerd`.
+
+20. **Een typfout bij het corrigeren kwam ongemerkt in de export.** Nu krijgt een bedrag dat niet als 1234,56 is geschreven, of een datum die niet als dd-mm-jjjj is geschreven, een rode rand, een uitleg, en is goedkeuren geblokkeerd tot het klopt.
+
+21. **De export liet niet zien wat er aan de hand was geweest.** Een boekhouder of accountant wil weten welke goedgekeurde regels een melding hadden en of iemand die heeft bekeken. De export heeft nu de kolommen `meldingen`, `meldingen_gecontroleerd` en `goedgekeurd_om`.
+
+22. **Een niet-herkend document kon worden goedgekeurd met een lege boekingsregel.** In de demoset komt dat niet voor, maar in de controleset en in live-modus wel. Goedkeuren is nu geblokkeerd met de uitleg "verwerk dit document handmatig en wijs het voorstel af".
+
+23. **In een smal venster (zoals het voorbeeldvenster) liep de pagina rechts van het scherm.** Onder 800 pixels breed staan de lijst en het document nu onder elkaar. Gecontroleerd op 375 en 286 pixels breed: niets steekt meer buiten beeld, behalve de kwaliteitstabel, die binnen haar eigen kader horizontaal scrolt.
+
+Wat ik bewust **niet** heb gedaan: de regels slimmer maken zodat de controleset beter scoort. Dan is het geen eerlijke toets meer.
