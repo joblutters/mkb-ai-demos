@@ -1,5 +1,18 @@
 # Klantcontact-assistent (demo)
 
+> **Over dit project**
+> - **Fictief bedrijf en fictieve data.** Het bedrijf, de klanten, de berichten, de nummers en de adressen zijn allemaal verzonnen. Er zitten geen echte personen of klantgegevens in.
+> - **Gebouwd met Claude Code.** De code en de documentatie zijn gemaakt met Claude Code, de programmeerassistent van Anthropic.
+> - **AI-modus nog niet live getest.** De optionele live-modus, die de Claude API gebruikt, is nooit tegen de echte API gedraaid. De standaardstand gebruikt vaste regels en geen AI.
+>
+> Deze repo bevat twee demo's. Deze pagina gaat over demo 1. Demo 2, de backoffice-assistent, staat in de map [`demo2-backoffice`](demo2-backoffice/README.md).
+
+## Het probleem
+
+Een klein bedrijf krijgt klantberichten binnen via e-mail, WhatsApp en het contactformulier. Iemand moet ze allemaal lezen, bepalen wat dringend is, gegevens zoals naam en opdrachtnummer opzoeken en een antwoord schrijven. Dat kost tijd, en een spoedbericht kan tussen de gewone vragen blijven liggen.
+
+## Wat de demo doet
+
 Een demo van een inbox-hulp voor een klein bedrijf. De assistent leest binnengekomen klantberichten (e-mail, WhatsApp, contactformulier), bepaalt per bericht de categorie en urgentie, haalt naam, nummer en datum eruit, stelt een vervolgactie voor en zet een conceptantwoord klaar. Een medewerker past aan, keurt goed of wijst af. Het dashboard laat zien wat er binnenkomt en wat er met de concepten gebeurt.
 
 Het bedrijf in de demo, **Zuiderkroon Installatietechniek** in Markhoven, bestaat niet. Alle klanten, berichten, nummers en adressen zijn verzonnen.

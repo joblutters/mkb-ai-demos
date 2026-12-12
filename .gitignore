@@ -1,4 +1,18 @@
+# Python
 __pycache__/
 *.pyc
+
+# Secrets: never commit API keys or passwords
+.env
+.env.*
+*.env
+
+# Local tools and scratch folders
 .claude/
 _controle/
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

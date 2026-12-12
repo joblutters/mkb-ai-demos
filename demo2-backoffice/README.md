@@ -1,5 +1,16 @@
 # Backoffice-assistent (demo 2)
 
+> **Over dit project**
+> - **Fictief bedrijf en fictieve data.** Het bedrijf, de leveranciers, de klanten, de documenten, de bedragen en de rekeningnummers zijn allemaal verzonnen. Er zitten geen echte personen, bedrijven of klantgegevens in.
+> - **Gebouwd met Claude Code.** De code en de documentatie zijn gemaakt met Claude Code, de programmeerassistent van Anthropic.
+> - **AI-modus nog niet live getest.** De optionele live-modus, die de Claude API gebruikt, is nooit tegen de echte API gedraaid. De standaardstand gebruikt vaste regels en geen AI.
+
+## Het probleem
+
+Bij een klein bedrijf komen elke week inkoopfacturen, orderformulieren en afspraakverzoeken binnen. Iemand moet de gegevens overtypen, controleren of het rekeningnummer en de inkooporder kloppen en de boeking klaarzetten. Dat is handwerk, en een afwijkend rekeningnummer of een ontbrekend gegeven valt makkelijk niet op.
+
+## Wat de demo doet
+
 Een demo van een hulp voor de administratie van een klein bedrijf. De assistent leest binnengekomen documenten (inkoopfacturen, orderformulieren en afspraakverzoeken), haalt de gegevens eruit, signaleert ontbrekende en tegenstrijdige gegevens en zet een boekingsregel klaar. Een medewerker corrigeert, keurt goed of wijst af. Goedgekeurde regels exporteer je als CSV. Het dashboard laat zien wat er is afgehandeld en wat de assistent heeft gesignaleerd.
 
 Het bedrijf, **Zuiderkroon Installatietechniek** in Markhoven, bestaat niet. Alle leveranciers, klanten, documenten, bedragen en rekeningnummers zijn verzonnen. Dit is demo 2; demo 1 (de klantcontact-assistent) staat in de map erboven.
