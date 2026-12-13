@@ -478,15 +478,15 @@
   {
    "id": "D05",
    "bestand": "doc-05.txt",
-   "tekst": "Wagenpark Service De Baronie (fictief)\nFactuur WS-10277\nDatum factuur: 09-11-2026\n\nBetreft: onderhoudsbeurt bestelbus\n\n1 x Onderhoudsbeurt groot à € 245,00     € 245,00\n1 x Remblokken vooras à € 73,00          € 73,00\n\nBedrag excl. btw: € 318,00\nBtw 21%: € 66,78\nTe betalen: € 394,78\n\nIBAN: NL00FICT0000000404",
+   "tekst": "Wagenpark Service Bougiebaas (fictief)\nFactuur WS-10277\nDatum factuur: 09-11-2026\n\nBetreft: onderhoudsbeurt bestelbus\n\n1 x Onderhoudsbeurt groot à € 245,00     € 245,00\n1 x Remblokken vooras à € 73,00          € 73,00\n\nBedrag excl. btw: € 318,00\nBtw 21%: € 66,78\nTe betalen: € 394,78\n\nIBAN: NL00FICT0000000404",
    "type": "inkoopfactuur",
    "type_label": "Inkoopfactuur",
-   "titel": "Wagenpark Service De Baronie · WS-10277",
+   "titel": "Wagenpark Service Bougiebaas · WS-10277",
    "velden": [
     {
      "sleutel": "leverancier",
      "label": "Leverancier",
-     "waarde": "Wagenpark Service De Baronie"
+     "waarde": "Wagenpark Service Bougiebaas"
     },
     {
      "sleutel": "factuurnummer",
@@ -556,12 +556,12 @@
     {
      "sleutel": "omschrijving",
      "label": "Omschrijving",
-     "waarde": "Factuur WS-10277 Wagenpark Service De Baronie"
+     "waarde": "Factuur WS-10277 Wagenpark Service Bougiebaas"
     },
     {
      "sleutel": "relatie",
      "label": "Relatie",
-     "waarde": "Wagenpark Service De Baronie"
+     "waarde": "Wagenpark Service Bougiebaas"
     },
     {
      "sleutel": "referentie",
@@ -594,15 +594,15 @@
   {
    "id": "D06",
    "bestand": "doc-06.txt",
-   "tekst": "Kantoorhuis Papyrus (fictief)\nFactuurnummer: 2026-11-0456\nFactuurdatum: 11 november 2026\n\n4 x Doos kopieerpapier A4 à € 14,85      € 59,40\n2 x Tonercartridge zwart à € 13,50       € 27,00\n\nSubtotaal € 86,40\nBTW 21% € 18,14\nTotaal € 104,54\n\nBankrekening (IBAN): NL00 FICT 0000 0005 05",
+   "tekst": "Kantoorhuis Nietjesnest (fictief)\nFactuurnummer: 2026-11-0456\nFactuurdatum: 11 november 2026\n\n4 x Doos kopieerpapier A4 à € 14,85      € 59,40\n2 x Tonercartridge zwart à € 13,50       € 27,00\n\nSubtotaal € 86,40\nBTW 21% € 18,14\nTotaal € 104,54\n\nBankrekening (IBAN): NL00 FICT 0000 0005 05",
    "type": "inkoopfactuur",
    "type_label": "Inkoopfactuur",
-   "titel": "Kantoorhuis Papyrus · 2026-11-0456",
+   "titel": "Kantoorhuis Nietjesnest · 2026-11-0456",
    "velden": [
     {
      "sleutel": "leverancier",
      "label": "Leverancier",
-     "waarde": "Kantoorhuis Papyrus"
+     "waarde": "Kantoorhuis Nietjesnest"
     },
     {
      "sleutel": "factuurnummer",
@@ -665,12 +665,12 @@
     {
      "sleutel": "omschrijving",
      "label": "Omschrijving",
-     "waarde": "Factuur 2026-11-0456 Kantoorhuis Papyrus"
+     "waarde": "Factuur 2026-11-0456 Kantoorhuis Nietjesnest"
     },
     {
      "sleutel": "relatie",
      "label": "Relatie",
-     "waarde": "Kantoorhuis Papyrus"
+     "waarde": "Kantoorhuis Nietjesnest"
     },
     {
      "sleutel": "referentie",
